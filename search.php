@@ -1,6 +1,5 @@
 <?php
 // Шаблон страницы поиска
-get_header();
 
 // Получение глобального объекта запроса
 global $wp_query;
@@ -25,6 +24,8 @@ if ( have_posts() ) {
 }
 
 wp_reset_postdata();
+
+get_header();
 ?>
 
 <main class="site-main page-search">
@@ -32,7 +33,7 @@ wp_reset_postdata();
     <!-- Hero-секция -->
 	<?php 
 		get_template_part( 'template-parts/components/pages/page-header', null, [
-			'title' => 'Поиск: «' . get_search_query() . '»',
+			'title' => 'Поиск: «' . get_search_query( false ) . '»',
 			'description' => 'Результаты поиска – найдено ' . $total_results . ' записей',
 			'show_breadcrumbs' => false,
 			'modifier' => 'page-header--center',
@@ -231,6 +232,19 @@ wp_reset_postdata();
 
                 </div>
             </section>
+        <?php endif; ?>
+
+        <!-- Пагинация результатов поиска -->
+        <?php if ( $wp_query->max_num_pages > 1 ) : ?>
+            <div class="page-search__pagination">
+                <?php
+                    the_posts_pagination( [
+                        'prev_text' => '← Назад',
+                        'next_text' => 'Вперёд →',
+                        'class'     => 'pagination',
+                    ] );
+                ?>
+            </div>
         <?php endif; ?>
 	
 	<?php endif; ?>

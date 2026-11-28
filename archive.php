@@ -1,7 +1,7 @@
 <?php
-// Универсальный шаблон для всех типов архивов (Рубрики, Теги, Даты, Авторы)
+// Универсальный шаблон для всех типов архивов
 
-$archive_title = the_archive_title();
+$archive_title = get_the_archive_title();
 
 get_header();
 ?>
@@ -9,7 +9,7 @@ get_header();
 <main class="site-main page-archive">
     <div class="container">
 
-        <!-- Шапка страницы архива -->
+        <!-- Шапка страницы архива-->
         <?php
             get_template_part( 'template-parts/components/pages/page-header', null, [
                 'title' => $archive_title
@@ -29,20 +29,18 @@ get_header();
 
             <!-- Пагинация архива -->
             <div class="page-archive__pagination">
-
                 <?php
-                    the_posts_pagination( array(
+                    the_posts_pagination( [
                         'prev_text' => '← Назад',
-                        'next_text' => 'Вперед →',
-                        'class' => 'pagination'
-                    ) );
+                        'next_text' => 'Вперёд →',
+                        'class'     => 'pagination',
+                    ] );
                 ?>
-            
             </div>
         
         <?php else : ?>
 
-            <!-- Сообщение для пустого архива -->
+            <!-- Пустое состояние архива -->
             <div class="page-archive__empty">
                 <p class="text-muted">В этом разделе пока нет опубликованных статей.</p>
             </div>

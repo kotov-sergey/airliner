@@ -2,8 +2,6 @@
 // Шаблон детальной страницы авиалайнера
 
 get_header();
-
-$post_id = get_the_ID();
 ?>
 
 <main class="page-airliner">
@@ -12,19 +10,19 @@ $post_id = get_the_ID();
 		the_post();
 	?>
 	
-		<!-- Верстка Hero-секции -->
+		<!-- Hero-секция -->
 		<?php get_template_part( 'template-parts/airliner/airliner', 'hero' ); ?>
 
-		<!-- Верстка секции Галерея -->
+		<!-- Галерея -->
 		<?php get_template_part( 'template-parts/airliner/airliner', 'gallery' ); ?>
 
-		<!-- Верстка секции Технические характеристики -->
+		<!-- Технические характеристики -->
 		<?php get_template_part( 'template-parts/airliner/airliner', 'specs' ); ?>
 
-		<!-- Верстка секции Контента -->
+		<!-- Основной контент -->
 		<?php get_template_part( 'template-parts/airliner/airliner', 'content' ); ?>
 
-		<!-- Верстка секции Похожие авиалайнеры -->
+		<!-- Похожие авиалайнеры -->
 		<?php get_template_part( 'template-parts/airliner/airliner', 'related' ); ?>
 	
 	<?php endwhile; ?>

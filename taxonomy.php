@@ -3,17 +3,23 @@
 
 $current_term = get_queried_object();
 
+if ( ! ( $current_term instanceof WP_Term ) ) {
+    get_header();
+    get_footer();
+    return;
+}
+
 $hero_title = $current_term->name;
 $hero_description = $current_term->description;
 
-$seo_text = get_field( 'seo_text', $current_term );
+$seo_text = get_field( 'seo_text', 'term_' . $current_term->term_id );
 
 get_header();
 ?>
 
 <main class="site-main page-taxonomy">
 
-    <!-- Hero-секция таксономии -->
+    <!-- Hero-секция -->
     <?php
         get_template_part( 'template-parts/components/pages/page-header', null, [
             'title' => $hero_title,
@@ -41,15 +47,15 @@ get_header();
         );
     ?>
 
-    <!-- Секция связанные статьи таксономии -->
+    <!-- Связанные статьи таксономии -->
     <?php 
         get_template_part( 'template-parts/sections/post/post-related-by-term', null, [
             'term' =>$current_term
         ] );
     ?>
 
-    <!-- Секция SEO-текст таксономии -->
-    <?php if ( $seo_text ) : ?>
+    <!-- SEO-текст таксономии -->
+    <?php if ( ! empty( $seo_text ) ) : ?>
         <section class="section taxonomy-seo">
             <div class="container container--narrow">
                 <div class="entry-content">

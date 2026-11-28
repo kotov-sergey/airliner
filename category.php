@@ -1,14 +1,14 @@
 <?php
-// Шаблон страницы категории (category.php)
-
-get_header();
+// Шаблон страницы категории
 
 $category = get_queried_object();
 
 $category_title = $category->name;
-$category_description = category_description();
+$category_description = $category->description;
 
-$paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
+$paged = max( 1, (int) get_query_var( 'paged' ) );
+
+get_header();
 ?>
 
 <main class="site-main page-category">
@@ -29,21 +29,24 @@ $paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
         </div>
     </div>    
 
-    <!-- Секция избранная статья -->
+    <!-- Featured-пост -->
     <?php if ( $paged === 1 && have_posts() ) : the_post(); ?>
         <section class="section category-featured">
             <div class="container">
 
-                <!-- Заголовок секции Выбор редакции -->
+                <!-- Заголовок секции Featured-поста -->
                 <?php
-                    get_template_part( 'template-parts/components/pages/section-header', null, [
+                    get_template_part( 'template-parts/components/ui/section-header', null, [
+                        'number' => '01',
                         'data' => [
-                            'header_title' => 'Выбор редакции'
+                            'header_label' => 'Редакция',
+                            'header_title' => 'Выбор редакции',
+                            'header_description' => 'Ознакомьтесь с выбором нашей редакции',
                         ]
                     ] );
                 ?>
 
-                <!-- Главный пост секции -->
+                <!-- Главная карточка поста -->
                 <?php 
                     get_template_part( 'template-parts/components/cards/card-post', null, [
                         'layout' => 'featured'
@@ -54,16 +57,19 @@ $paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
         </section>
     <?php endif; ?>
 
-    <!-- Секция все статьи рубрики -->
+    <!-- Все статьи категории -->
     <?php if ( have_posts() ) : ?>
         <section class="section category-archive section--alt">
             <div class="container">
 
-                <!-- Заголовок секции Все статьи и рубрики -->
+                <!-- Заголовок секции всех статей -->
                 <?php
                     get_template_part( 'template-parts/components/ui/section-header', null, [
+                        'number' => '02',
                         'data' => [
-                            'header_title' => 'Все статьи рубрики'
+                            'header_label' => 'Рубрики',
+                            'header_title' => 'Все статьи рубрики',
+                            'header_description' => 'Ознакомьтесь со всеми статьями данной рубрики',
                         ]
                     ] );
                 ?>               
@@ -79,7 +85,13 @@ $paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
 
                 <!-- Пагинация архива статей -->
                 <div class="page-category__pagination">
-                    <?php the_posts_pagination(['prev_text' => '←', 'next_text' => '→']); ?>
+                    <?php
+                        the_posts_pagination( [
+                            'prev_text' => '← Назад',
+                            'next_text' => 'Вперёд →',
+                            'class'     => 'pagination',
+                        ] );
+                    ?>
                 </div>
 
             </div>
@@ -87,7 +99,7 @@ $paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
 
     <?php else : ?>
 
-        <!-- Если в категории нет постов -->
+        <!-- Пустое состояние -->
         <section class="section category-empty">
             <div class="container">
                 <p class="text-muted">В этой рубрике пока нет записей.</p>
@@ -96,10 +108,10 @@ $paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
 
     <?php endif; ?>
 
-    <!-- Секция CTA категории -->
+    <!-- Секции конструктора категории -->
     <?php
         get_template_part( 'template-parts/builder', null, [
-            'page_id' => $category
+            'page_id' => 'category_' . $category->term_id,
         ] ); 
     ?>
 

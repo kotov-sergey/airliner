@@ -1,5 +1,5 @@
 <?php
-// Главный резервный шаблон темы (index.php)
+// Главный резервный шаблон темы
 
 get_header();
 ?>
@@ -13,10 +13,16 @@ get_header();
                 
                 <?php
                     if ( is_home() && ! is_front_page() ) {
-                        single_post_title();
+                        echo esc_html( get_the_title( get_option( 'page_for_posts' ) ) );
+                    }
+                    elseif ( is_search() ) {
+                        printf( 
+                            'Результаты поиска: %s',
+                            esc_html( get_search_query() )
+                        );
                     }
                     elseif ( is_archive() ) {
-                        the_archive_title();
+                        echo esc_html( get_the_archive_title() );
                     }
                     else {
                         echo esc_html( 'Блог и публикации' );
@@ -37,7 +43,7 @@ get_header();
 
             </div>
 
-            <!-- Пагинация (Номера страниц) -->
+            <!-- Пагинация -->
             <div class="page-index__pagination">
 
                 <?php
@@ -52,7 +58,7 @@ get_header();
         
         <?php else : ?>
 
-            <!-- Сообщение (Если нет записей) -->
+            <!-- Пустое состояние -->
             <div class="page-index__empty">
                 <p class="text-muted">Извините, на данный момент публикаций не найдено.</p>
             </div>

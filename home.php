@@ -1,5 +1,5 @@
 <?php
-// Шаблон страницы Блога (home.php)
+// Шаблон страницы Блога
 
 $blog_page_id = get_option( 'page_for_posts' );
 
@@ -29,11 +29,11 @@ get_header();
 
     <?php if ( have_posts() ) : the_post(); ?>
 
-        <!-- Секция первого Featured-поста -->
+        <!-- Featured-пост -->
         <section class="section blog-featured section--alt">
             <div class="container">
 
-                <!-- Заголовок секции Featured-поста -->
+                <!-- Заголовок Featured-поста -->
                 <?php
                     get_template_part( 'template-parts/components/ui/section-header', null, [
                         'number' => '01',
@@ -53,76 +53,98 @@ get_header();
                 ?>
             </div>
         </section>
-    <?php endif; ?>
 
-    <!-- Секция свежих материалов -->
-    <?php if ( have_posts() ) : ?>
-        <section class="section blog-fresh">
-            <div class="container">
+        <!-- Свежие материалы -->
+        <?php if ( have_posts() ) : ?>
+            <section class="section blog-fresh">
+                <div class="container">
 
-                <!-- Заголовок секции Свежие материалы -->
-                <?php
-                    get_template_part( 'template-parts/components/ui/section-header', null, [
-                        'number' => '02',
-                        'data' => [
-                            'header_label' => 'Материалы',
-                            'header_title' => 'Свежие материалы',
-                            'header_description' => 'Ознакомтесь со свежими материалами'
-                        ]
-                    ] );
-                ?>
-                
-                <!-- Bento-сетка записей -->
-                <div class="l-bento-grid">
+                    <!-- Заголовок секции свежие материалы -->
                     <?php
-                    for ( $i=0; $i<3; $i++ ) {
-                        if ( !have_posts() ) break;
-                        $card_variant = ( $i === 0 ) ? 'featured' : 'compact';
-
-                        the_post();
-                        get_template_part( 'template-parts/components/cards/card-post', null, [
-                            'layout' => 'overlay',
-                            'variant' => $card_variant
+                        get_template_part( 'template-parts/components/ui/section-header', null, [
+                            'number' => '02',
+                            'data' => [
+                                'header_label' => 'Материалы',
+                                'header_title' => 'Свежие материалы',
+                                'header_description' => 'Ознакомьтесь со свежими материалами'
+                            ]
                         ] );
-                    }
                     ?>
-                </div>
-            </div>
-        </section>
-    <?php endif; ?>
-
-
-    <!-- Секция все публикации-->
-    <?php if ( have_posts() ) : ?>
-        <section class="section blog-archive section--alt">
-            <div class="container">
-
-                <!-- Заголовок секции Все публикации -->
-                <?php
                     
-                    get_template_part( 'template-parts/components/ui/section-header', null, [
-                        'number' => '03',
-                        'data' => [
-                            'header_label' => 'Публикации',
-                            'header_title' => 'Все публикации',
-                            'header_description' => 'Ознакомтесь со всеми публикациями'
-                        ]
-                    ] );
-                ?>
+                    <!-- Bento-сетка постов -->
+                    <div class="l-bento-grid">
+                        <?php
+                            for ( $i = 0; $i < 3; $i++ ) {
+                                if ( ! have_posts() ) break;
+                                $card_variant = ( $i === 0 ) ? 'featured' : 'compact';
 
-                <!-- Сетка записей -->
-                <div class="l-grid l-grid--3">
-                    <?php while ( have_posts() ) : the_post();
-                        get_template_part( 'template-parts/components/cards/card-post' );
-                        endwhile;
-                    ?>
+                                the_post();
+                                get_template_part( 'template-parts/components/cards/card-post', null, [
+                                    'layout' => 'overlay',
+                                    'variant' => $card_variant
+                                ] );
+                            }
+                        ?>
+                    </div>
                 </div>
+            </section>
+        <?php endif; ?>
 
+
+        <!-- Все публикации -->
+        <?php if ( have_posts() ) : ?>
+            <section class="section blog-archive section--alt">
+                <div class="container">
+
+                    <!-- Заголовок секции все публикации -->
+                    <?php
+                        get_template_part( 'template-parts/components/ui/section-header', null, [
+                            'number' => '03',
+                            'data' => [
+                                'header_label' => 'Публикации',
+                                'header_title' => 'Все публикации',
+                                'header_description' => 'Ознакомьтесь со всеми публикациями'
+                            ]
+                        ] );
+                    ?>
+
+                    <!-- Сетка записей -->
+                    <div class="l-grid l-grid--3">
+                        <?php 
+                            while ( have_posts() ) : the_post();
+                                get_template_part( 'template-parts/components/cards/card-post' );
+                            endwhile;
+                        ?>
+                    </div>
+
+                    <!-- Пагинация -->
+                    <div class="blog-pagination">
+                        <?php
+                            the_posts_pagination( [
+                                'prev_text' => '← Назад',
+                                'next_text' => 'Вперед →',
+                                'class'     => 'pagination',
+                            ] );
+                        ?>
+                    </div>
+
+
+                </div>
+            </section>
+        <?php endif; ?>
+
+    <?php else : ?>
+
+        <!-- Пустое состояние -->
+        <section class="section blog-empty">
+            <div class="container">
+                <p class="text-muted">Извините, на данный момент публикаций не найдено.</p>
             </div>
         </section>
+
     <?php endif; ?>
 
-    <!-- Секция призыв к действию -->
+    <!-- Секции конструктора страницы -->
     <?php
         get_template_part( 'template-parts/builder', null, [
             'page_id' => $blog_page_id

@@ -1,31 +1,25 @@
 <?php
-//Шаблон страницы одной записи
-?>
+// Шаблон страницы одной записи
 
-<?php get_header(); ?>
+get_header(); ?>
 
 <main class="post-single">
 
-	<?php while( have_posts() ) : the_post();
-		
-		// Данные для Hero-секции
-		$hero_background = get_post_thumbnail_id();
-		$hero_title = get_the_title();
-	?>
+	<?php while( have_posts() ) : the_post(); ?>
 
 		<article class="single-post">
 			
 			<!-- Hero-секция -->
 			<?php
 				get_template_part( 'template-parts/components/pages/page-header', null, [
-					'title' => $hero_title ? $hero_title : get_the_title(),
+					'title' => get_the_title(),
 					'modifier' => 'page-header--large',
 					'show_meta' => true,
 					'show_breadcrumbs' => true
 				] );
 			?>
 
-			<!-- Основное содержимое -->
+			<!-- Основной контент -->
 			<div class="section single-post__content">
 				<div class="container container--narrow">
 					<div class="entry-content">
@@ -36,11 +30,11 @@
 
 		</article>
 
-		<!-- Секция Похожие статьи (рекомендуемые) -->
-		<?php get_template_part( 'template-parts/sections/post/post', 'related' ); ?>
+		<!-- Похожие статьи -->
+		<?php get_template_part( 'template-parts/sections/post/post-related' ); ?>
 
 		<!-- CTA-секция -->
-		<?php get_template_part( 'template-parts/sections/cta-block', null, [
+		<?php get_template_part( 'template-parts/sections/shared/cta-block', null, [
 				'section_title' => 'Подпишитесь на нашу рассылку',
 				'section_description' => 'Получайте свежие статьи о мире авиации, обзоры новых самолетов и эксклюзивные материалы прямо на вашу почту.',
 				'section_button' => [

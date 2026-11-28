@@ -1,8 +1,5 @@
-<?php
-// Шапка сайта
-
-?>
-
+<!-- Шапка сайта -->
+ 
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>

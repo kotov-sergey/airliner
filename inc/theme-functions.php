@@ -1,7 +1,6 @@
 <?php
 // Универсальные функции-помощники
 
-
 // Функция склонения слов после чисел
 function my_declension($number, $titles) {
     $cases = array(2, 0, 1, 1, 1, 2);

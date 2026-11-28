@@ -1,7 +1,5 @@
-<?php
-// Подвал сайта
+<!-- Подвал сайта -->
 
-?>
 <footer class="footer">
 	<div class="container">
 		

@@ -1,5 +1,5 @@
 <?php
-// Общий шаблон страницы (page.php)
+// Общий шаблон страницы
 
 get_header();
 ?>
@@ -15,12 +15,12 @@ get_header();
             ] ); 
         ?>
 
-        <!-- Стандартный контент -->
+        <!-- Основной контент -->
         <section class="section page-content">
             <div class="container">
 
                 <!-- Контент страницы -->
-                <?php if ( get_the_content() ) : ?>
+                <?php if ( trim( get_the_content() ) ) : ?>
                     <div class="entry-content">
                         <?php the_content(); ?>
                     </div>
@@ -29,7 +29,7 @@ get_header();
             </div>
         </section>
 
-        <!-- Кастомные секции -->
+        <!-- Произвольные секции -->
         <?php get_template_part( 'template-parts/builder' ); ?>
 
   <?php endwhile; ?>

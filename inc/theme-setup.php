@@ -1,13 +1,11 @@
 <?php
-/**
- * Настройка темы и регистрация функционала
- */
 
+// Настройка темы и регистрация функционала
 if ( ! function_exists( 'airliner_setup' ) ) {
 	
 	function airliner_setup() {
 		
-        // Включаем автоматический вывод тега <title>
+        // Автоматический вывод тега <title>
         add_theme_support( 'title-tag' );
 
 		// Поддержка миниатюр (Post Thumbnails)
@@ -43,27 +41,7 @@ if ( ! function_exists( 'airliner_setup' ) ) {
 add_action( 'after_setup_theme', 'airliner_setup' );
 
 
-/**
- * Регистрация сайдбаров (Виджетов)
- */
-function airliner_widgets_init() {
-	register_sidebar( array(
-		'name'          => 'Sidebar',
-		'id'            => 'right_sidebar',
-		'description'   => 'Боковая колонка',
-		'class'         => 'sidebar',
-		'before_widget' => '<div id="%1$s" class="sidebar_widget %2$s">',
-		'after_widget'  => '</div>',
-		'before_title'  => '<h3 class="widget-title">',
-		'after_title'   => '</h3>',
-	) );
-}
-add_action( 'widgets_init', 'airliner_widgets_init' );
-
-
-/**
- * Очистка WordPress от лишнего мусора (Emojis)
- */
+// Очистка WordPress от лишнего мусора (Emojis)
 function airliner_cleanup_head() {
     remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
     remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
@@ -75,12 +53,9 @@ function airliner_cleanup_head() {
 }
 add_action( 'after_setup_theme', 'airliner_cleanup_head' );
 
+// Вспомогательные настройки
 
-/**
- * Вспомогательные настройки
- */
-
-// Добавляет SVG в список разрешенных для загрузки файлов
+// Добавление SVG в список разрешенных файлов для загрузки
 function svg_upload_allow( $mimes ) {
 	$mimes['svg']  = 'image/svg+xml';
 
@@ -95,19 +70,33 @@ show_admin_bar( false );
 // Изменение окончания отрывка [...] на троеточие
 add_filter( 'excerpt_more', fn() => '...' );
 
-/**
- * Ограничиваем Главный запрос на страницах таксономий только самолетами
- */
-add_action( 'pre_get_posts', 'airliner_restrict_taxonomy_archives' );
-
+// Ограничение главного запроса на страницах таксономий авиалайнеров
 function airliner_restrict_taxonomy_archives( $query ) {
-    
+
     if ( is_admin() || ! $query->is_main_query() ) {
         return;
     }
 
-    if ( $query->is_tax( ['manufacturer', 'body-type', 'airliner-status', 'range', 'engine', 'country'] ) ) {
-        
+    if ( $query->is_tax( [
+        'manufacturer',
+        'body-type',
+        'airliner-status',
+        'range',
+        'engine',
+        'country',
+    ] ) ) {
         $query->set( 'post_type', 'airliner' );
     }
 }
+add_action( 'pre_get_posts', 'airliner_restrict_taxonomy_archives' );
+
+// Ограничение главного поискового запроса авиалайнерами и публикациями
+function airliner_search_post_types( $query ) {
+
+    if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+        return;
+    }
+
+    $query->set( 'post_type', [ 'airliner', 'post' ] );
+}
+add_action( 'pre_get_posts', 'airliner_search_post_types' );
