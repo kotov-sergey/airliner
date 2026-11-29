@@ -32,7 +32,7 @@ if ( ! empty( $css_mod ) ) {
             <div class="spec-row__icon"><?php echo ( $icon ); ?></div>
         <?php endif; ?>
 
-        <?php if ( ! empty( $label) ) : ?>
+        <?php if ( ! empty( $label ) ) : ?>
             <span class="spec-row__label"><?php echo esc_html( $label ); ?></span>
         <?php endif; ?>
     </div>
@@ -40,7 +40,7 @@ if ( ! empty( $css_mod ) ) {
     <div class="spec-row__data">
         <span class="spec-row__value"><?php echo esc_html( $value ); ?></span>
         
-        <?php if ( ! empty( $unit) ) : ?>
+        <?php if ( ! empty( $unit ) ) : ?>
             <span class="spec-row__unit"><?php echo esc_html( $unit ); ?></span>
         <?php endif; ?>
     </div>

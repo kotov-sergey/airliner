@@ -1,12 +1,17 @@
 <?php 
 // Секция: CTA-блок на главной странице
 
-$section_image = get_sub_field( 'section_background' ); // Фоновое изображение секции
+// Фоновое изображение секции
+$section_image = get_sub_field( 'section_background' );
 
-$section_title = get_sub_field( 'section_title' ); // Заголовок секции
-$section_description = get_sub_field( 'section_description' ); // Описание секции
+// Заголовок секции
+$section_title = get_sub_field( 'section_title' );
 
-$section_button = get_sub_field( 'section_button' ); // Кнопка секции
+// Описание секции
+$section_description = get_sub_field( 'section_description' );
+
+// Кнопка секции
+$section_button = get_sub_field( 'section_button' );
 
 if ( ! $section_title && ! $section_description ) return;
 ?>
@@ -16,11 +21,11 @@ if ( ! $section_title && ! $section_description ) return;
 
     <div class="cta-home__background">
 
-        <?php if ( $section_image ) : ?>
+        <?php if ( ! empty( $section_image['ID'] ) ) : ?>
 
             <!-- Фоновое изображение секции -->
             <?php
-                echo wp_get_attachment_image( $section_image['id'], 'full', false, array(
+                echo wp_get_attachment_image( $section_image['ID'], 'full', false, array(
                     'class' => 'cta-home__image',
                     'loading' => 'lazy',
                 ) );
@@ -32,7 +37,7 @@ if ( ! $section_title && ! $section_description ) return;
             <img 
                 src="<?php echo esc_url( get_template_directory_uri() . '/public/images/cta-home-bg.webp' ); ?>" 
                 class="cta-home__image" 
-                alt="Фон призыва к действию"
+                alt=""
                 loading="lazy" 
             />
 
@@ -61,15 +66,23 @@ if ( ! $section_title && ! $section_description ) return;
             <?php endif; ?>
 
             <!-- Кнопка секции -->
-            <?php if ( $section_button && is_array( $section_button ) ) : 
-            
-                $btn_target = ! empty ($section_button['target']) ? $section_button['target'] : '_self';
+            <?php
+                $button_url = $section_button['url'] ?? '';
+                $button_title = $section_button['title'] ?? '';
+                $button_target = $section_button['target'] ?? '_self';
             ?>
-                <a class="btn btn--primary cta-home__btn"
-                    href="<?php echo esc_url( $section_button['url']); ?>" 
-                    target="<?php echo esc_attr( $btn_target ); ?>">
-                        <?php echo esc_html( $section_button['title'] ); ?>
+
+            <?php if ( $button_url && $button_title ) : ?>
+
+                <a 
+                    class="btn btn--primary cta-home__btn"
+                    href="<?php echo esc_url( $button_url ); ?>" 
+                    target="<?php echo esc_attr( $button_target ); ?>"
+                    <?php echo $button_target === '_blank' ? 'rel="noopener noreferrer"' : ''; ?>
+                >
+                    <?php echo esc_html( $button_title ); ?>
                 </a>
+
             <?php endif; ?>
 
         </div>

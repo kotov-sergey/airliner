@@ -1,13 +1,20 @@
 <?php
 // Секция: Hero-баннер (Мост/Проводник)
 
-$hero_title = get_sub_field( 'hero_title' ); // Заголовок секции
-$hero_description = get_sub_field( 'hero_description' ); // Описание секции
-$hero_background = get_sub_field( 'hero_background' ); // ID вложения изображения
+// Заголовок секции
+$hero_title = get_sub_field( 'hero_title' );
 
-$scroll_target = get_sub_field ( 'hero_target' ); // Кнопка-якорь секции
+// Описание секции
+$hero_description = get_sub_field( 'hero_description' );
 
-$cta_button = get_sub_field( 'cta_button' ); // Кнопка CTA секции
+// ID вложения изображения
+$hero_background = get_sub_field( 'hero_background' );
+
+// Кнопка-якорь секции
+$scroll_target = get_sub_field ( 'hero_target' );
+
+// Кнопка CTA секции
+$cta_button = get_sub_field( 'cta_button' );
 
 // Параметры CTA-кнопки по умолчанию
 $cta_text = '';
