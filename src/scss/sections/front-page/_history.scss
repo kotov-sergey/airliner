@@ -2,6 +2,16 @@
 
 .section-history {
 
+    .section-header {
+        align-items:  flex-start;
+        text-align:  left;
+
+        &__content {
+            align-items: flex-start;
+            max-width: 600px;
+        }
+    }
+
     position: relative;
 
     &__bg {

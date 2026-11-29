@@ -60,7 +60,7 @@
 
     &:hover &__link,
     &:focus-within &__link {
-        color: var(--color-link-inverse-hover);
+        color: var(--color-link-hover);
     }
 
     &__content {

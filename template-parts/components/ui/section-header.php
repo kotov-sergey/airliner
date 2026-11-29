@@ -1,5 +1,5 @@
 <?php
-// Верстка компонента заголовка (для секций)
+// Компонент заголовка секции
 
 $section_number = $args['number'] ?? '';
 $header_data = $args['data'] ?? null;
