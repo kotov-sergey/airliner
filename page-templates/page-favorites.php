@@ -2,7 +2,7 @@
 /* Template Name: Избранные авиалайнеры */
 
 // Получение ID авиалайнеров из адресной строки
-$ids_param = isset( $_GET['ids'] )
+$ids_param = isset( $_GET['ids'] ) && is_string( $_GET['ids'] )
     ? sanitize_text_field( wp_unslash( $_GET['ids'] ) )
     : '';
 
@@ -73,7 +73,7 @@ get_header();
             <?php else : ?>
 
                 <div class="empty-state">
-                    <p class="empty-state__text"> Вы пока не добавили авиалайнеры в избранное.</p>
+                    <p class="empty-state__text">Вы пока не добавили авиалайнеры в избранное.</p>
                     <a href="<?php echo esc_url( home_url( '/airliners/' ) ); ?>" class="btn btn--primary">Перейти в каталог</a>
                 </div>
 

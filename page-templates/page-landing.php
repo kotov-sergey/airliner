@@ -1,7 +1,5 @@
 <?php
-/*
-Template Name: Конструктор блоков
-*/
+/* Template Name: Конструктор блоков */
 
 get_header();
 ?>

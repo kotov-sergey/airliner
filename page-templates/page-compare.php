@@ -2,7 +2,7 @@
 /* Template Name: Сравнение авиалайнеров */
 
 // Получение ID авиалайнеров из адресной строки
-$ids_param = isset( $_GET['ids'] )
+$ids_param = isset( $_GET['ids'] ) && is_string( $_GET['ids'] )
     ? sanitize_text_field( wp_unslash( $_GET['ids'] ) )
     : '';
 
@@ -86,7 +86,7 @@ get_header();
 
                 <!-- Заглушка, если выбранные авиалайнеры не найдены -->
                 <div class="empty-state">
-                    <p class="empty-state__text">Выбранные авиалайнеры не найдены в базе данных.</p>
+                    <p class="empty-state__text">Не удалось найти как минимум два выбранных авиалайнера.</p>
                     <a href="<?php echo esc_url( home_url( '/airliners/' ) ); ?>" class="btn btn--primary">Перейти в каталог</a>
                 </div>
 

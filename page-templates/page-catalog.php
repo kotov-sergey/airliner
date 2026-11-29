@@ -1,8 +1,14 @@
 <?php
-
 /* Template Name: Каталог авиалайнеров */
-$catalog_title = get_field( 'catalog_title' ) ?: get_the_title();
-$catalog_description = get_field( 'catalog_description' ) ?: '';
+
+// Получение ID страницы
+$page_id = get_queried_object_id();
+
+// Получение заголовка страницы
+$catalog_title = get_field( 'catalog_title', $page_id ) ?: get_the_title( $page_id );
+
+// Получение описания страницы
+$catalog_description = get_field( 'catalog_description', $page_id ) ?: '';
 
 get_header();  
 ?>
