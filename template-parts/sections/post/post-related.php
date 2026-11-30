@@ -1,10 +1,15 @@
 <?php
 // Секция: Похожие статьи
+
+// Получение ID поста
 $post_id = get_the_ID();
+
+// Получение выбранных категорий для постов
 $category_ids = wp_get_post_categories( $post_id, ['fields' => 'ids'] );
 
 if ( empty( $category_ids ) || is_wp_error( $category_ids ) ) return;
 
+// Формирование основного запроса
 $args = [
 	'category__in' => $category_ids,
 	'post__not_in' => [$post_id],
@@ -18,6 +23,7 @@ $related_query = new WP_Query( $args );
 if ( $related_query->have_posts() ) :
 ?>
 
+<!-- Секция похожих постов -->
 <section class="section related-posts section--alt">
 	<div class="container">
 
@@ -33,7 +39,6 @@ if ( $related_query->have_posts() ) :
 		?>
 
 		<!-- Сетка похожих записей -->
-
 		<div class="l-grid l-grid--3">
 
 			<?php

@@ -11,14 +11,14 @@ $excluded_layouts = ['hero', 'cta-home', 'cta-simple'];
 
 $is_front_page = is_front_page();
 
-if ( have_rows ( 'content_blocks', $page_id ) ) {
-	while ( have_rows ( 'content_blocks', $page_id ) ) {
+if ( have_rows( 'content_blocks', $page_id ) ) {
+	while ( have_rows( 'content_blocks', $page_id ) ) {
 
 		the_row();
 		$layout = get_row_layout();
 		
 		// Подсчет порядкового номера секции
-		if ( !in_array( $layout, $excluded_layouts, true ) ) {
+		if ( ! in_array( $layout, $excluded_layouts, true ) ) {
 			$section_counter++;
 			$formatted_index = sprintf( "%02d", $section_counter );
 		}

@@ -1,17 +1,21 @@
 <?php
 // Секция: Наши преимущества
 
+// Заголовок и номер секции
 $section_index = $args['index'] ?? '';
 $section_header = get_sub_field( 'section_header' );
 
+// Стиль оформления карточки
 $card_style = get_sub_field( 'card_style' ) ?: 'default';
 
+// Цвет фона секции
 $section_background = get_sub_field( 'section_background' );
 
 if ( $section_background === 'default' || ! $section_background ) {
 	$section_background = '';
 }
 
+// Формирование классов секции
 $classes = trim( 'section advantages-showcase ' . $section_background );
 
 $grid_class    = 'l-grid l-grid--auto'; 
@@ -31,10 +35,11 @@ elseif ( $card_style === 'horizontal' ) {
 }
 ?>
 
+<!-- Секция основных преимуществ -->
 <section id="advantages-showcase" class="<?php echo esc_attr( $classes ); ?>">
     <div class="container">
 
-        <!-- Блок заголовка секции -->
+        <!-- Заголовок секции -->
         <?php 
             get_template_part( 'template-parts/components/ui/section-header', null, [
                 'data' => $section_header,
@@ -64,8 +69,11 @@ elseif ( $card_style === 'horizontal' ) {
 
         <?php else : ?>
 
-            <p class="text-mute">Пока не было добавлено карточек преимуществ.</p>
-        
+            <!-- Пустое состояние -->
+            <div class="empty-state">
+                <p class="text-muted">Пока не было добавлено карточек преимуществ.</p>
+            </div>
+
         <?php endif; ?>
 
     </div>

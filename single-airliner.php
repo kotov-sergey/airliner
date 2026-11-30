@@ -6,10 +6,8 @@ get_header();
 
 <main class="page-airliner">
 
-	<?php while ( have_posts() ) :
-		the_post();
-	?>
-	
+	<?php while ( have_posts() ) : the_post(); ?>
+		
 		<!-- Hero-секция -->
 		<?php get_template_part( 'template-parts/airliner/airliner', 'hero' ); ?>
 

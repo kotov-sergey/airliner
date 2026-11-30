@@ -1,11 +1,16 @@
 <?php
 // Шаблон страницы категории
 
+// Получение объекта категории
 $category = get_queried_object();
 
+// Получение заголовка категории
 $category_title = $category->name;
+
+// Получение описания категории
 $category_description = $category->description;
 
+// Определение номера текущей страницы категории
 $paged = max( 1, (int) get_query_var( 'paged' ) );
 
 get_header();

@@ -1,6 +1,7 @@
 <?php
 // Секция: Статьи по конкретным таксономиям
 
+// Формирование основного запроса
 $term = $args['term'] ?? null;
 if ( !$term ) return;
 
@@ -20,6 +21,7 @@ $query_args = [
 $related_query = new WP_Query( $query_args );
 ?>
 
+<!-- Секция статей по определенным рубрикам -->
 <?php if ( $related_query->have_posts() ) : ?>
     <section class="section related-posts-by-term section--alt">
         <div class="container">

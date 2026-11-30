@@ -66,22 +66,24 @@ if ( ! $section_title && ! $section_description ) return;
             <?php endif; ?>
 
             <!-- Кнопка секции -->
-            <?php
+            <?php if ( is_array( $section_button ) ) :
                 $button_url = $section_button['url'] ?? '';
                 $button_title = $section_button['title'] ?? '';
                 $button_target = $section_button['target'] ?? '_self';
             ?>
 
-            <?php if ( $button_url && $button_title ) : ?>
+                <?php if ( ! empty( $button_url ) && ! empty( $button_title ) ) : ?>
 
-                <a 
-                    class="btn btn--primary cta-home__btn"
-                    href="<?php echo esc_url( $button_url ); ?>" 
-                    target="<?php echo esc_attr( $button_target ); ?>"
-                    <?php echo $button_target === '_blank' ? 'rel="noopener noreferrer"' : ''; ?>
-                >
-                    <?php echo esc_html( $button_title ); ?>
-                </a>
+                    <a 
+                        class="btn btn--primary cta-home__btn"
+                        href="<?php echo esc_url( $button_url ); ?>" 
+                        target="<?php echo esc_attr( $button_target ); ?>"
+                        <?php echo $button_target === '_blank' ? 'rel="noopener noreferrer"' : ''; ?>
+                    >
+                        <?php echo esc_html( $button_title ); ?>
+                    </a>
+
+                <?php endif; ?>
 
             <?php endif; ?>
 

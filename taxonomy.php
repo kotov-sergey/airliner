@@ -1,17 +1,23 @@
 <?php
 // Общий шаблон таксономии
 
+// Получение общего объекта таксономии
 $current_term = get_queried_object();
 
+// Проверка на соответствие тип класса термина
 if ( ! ( $current_term instanceof WP_Term ) ) {
     get_header();
     get_footer();
     return;
 }
 
+// Получение заголовка таксономии
 $hero_title = $current_term->name;
+
+// Получение описания таксономии
 $hero_description = $current_term->description;
 
+// Получение поля SEO-текста
 $seo_text = get_field( 'seo_text', 'term_' . $current_term->term_id );
 
 get_header();

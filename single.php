@@ -1,7 +1,8 @@
 <?php
-// Шаблон страницы одной записи
+// Шаблон страницы записи
 
-get_header(); ?>
+get_header(); 
+?>
 
 <main class="post-single">
 

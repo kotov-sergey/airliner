@@ -1,9 +1,13 @@
 <?php
 // Шаблон страницы Блога
 
+// Получение ID страницы для блога
 $blog_page_id = get_option( 'page_for_posts' );
 
+// Получение заголовка страницы блога
 $blog_title = get_field( 'blog_title', $blog_page_id ) ?: 'Блог';
+
+// Получение описания страницы блога
 $blog_description = get_field( 'blog_description', $blog_page_id ) ?? '';
 
 get_header();
@@ -89,7 +93,6 @@ get_header();
                 </div>
             </section>
         <?php endif; ?>
-
 
         <!-- Все публикации -->
         <?php if ( have_posts() ) : ?>

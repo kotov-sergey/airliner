@@ -1,25 +1,30 @@
 <?php
 // Секция: Информация + Инфографика
 
+// Заголовок и номер секции
 $section_index = $args['index'] ?? '';
 $section_header = get_sub_field( 'section_header' );
 
+// Описание секции
 $section_description = get_sub_field( 'section_description' );
 
 if ( ! $section_header && ! $section_description && ! have_rows( 'section_cards' ) ) {
     return;
 }
 
+// Цвет фона секции
 $section_background = get_sub_field( 'section_background' );
 
 if ( $section_background === 'default' || ! $section_background ) {
 	$section_background = '';
 }
 
+// Формирование классов секции
 $classes = trim( 'section info-showcase ' . $section_background );
 ?>
 
-<section id="info-showcase" class="<?php echo esc_attr( $classes ); ?>">
+<!-- Информационная секция (с карточками) -->
+<section class="<?php echo esc_attr( $classes ); ?>">
     <div class="container">
 
         <!-- Сетка разделения контента -->
@@ -37,7 +42,11 @@ $classes = trim( 'section info-showcase ' . $section_background );
                     ?>
 
                     <!-- Описание секции -->
-                    <div class="info-showcase__description entry-content"><?php echo wp_kses_post( wpautop( $section_description ) ); ?></div>
+                    <?php if ( $section_description ) : ?>
+                        <div class="info-showcase__description entry-content">
+                            <?php echo wp_kses_post( wpautop( $section_description ) ); ?>
+                        </div>
+                    <?php endif; ?>
 
                 </div>
             <?php endif; ?>

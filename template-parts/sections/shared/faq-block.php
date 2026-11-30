@@ -1,26 +1,48 @@
 <?php
 // Секция: Часто задаваемые вопросы (FAQ)
 
+// Заголовок и номер секции
 $section_index = $args['index'] ?? '';
 $section_header = get_sub_field( 'section_header' );
 
+// Цвет фона секции
 $section_background = get_sub_field( 'section_background' );
 
 if ( $section_background === 'default' || ! $section_background ) {
 	$section_background = '';
 }
 
+// Формирование классов секции
 $classes = trim( 'section faq-block ' . $section_background );
 
-$accordion = get_sub_field( 'accordion' );
+// Получение заполненных вопросов и ответов
+$accordion_items = [];
+if ( have_rows( 'accordion' ) ) {
+    while ( have_rows( 'accordion' ) ) {
+        the_row();
 
-if ( ! $section_header && ! $accordion ) return;
+        $question = get_sub_field( 'accordion_question' );
+        $answer = get_sub_field( 'accordion_answer' );
+
+        if ( ! $question || ! $answer ) {
+            continue;
+        }
+
+        $accordion_items[] = [
+            'question' => $question,
+            'answer' => $answer,
+        ];
+    }
+} 
+
+if ( empty( $accordion_items ) ) return;
 ?>
 
+<!-- Секция частых вопросов (FAQ) -->
 <section id="faq-block" class="<?php echo esc_attr( $classes ); ?>">
     <div class="container">
 
-        <!-- Блок заголовка секции -->
+        <!-- Заголовок секции -->
         <?php 
             get_template_part( 'template-parts/components/ui/section-header', null, [
                 'data' => $section_header,
@@ -28,34 +50,31 @@ if ( ! $section_header && ! $accordion ) return;
             ]);
         ?>
 
-        <!-- Блок вопрос-ответ секции -->
-        <?php if ( have_rows( 'accordion' ) ) : ?>
-            <div class="accordion l-grid l-grid--2 faq-block__accordion">
+        <!-- Аккордеон (вопрос-ответ) -->
+        <div class="accordion l-grid l-grid--2 faq-block__accordion">
 
-                <?php while ( have_rows( 'accordion' ) ) : the_row(); 
-                
-                    $accordion_question = get_sub_field( 'accordion_question' );
-                    $accordion_answer = get_sub_field( 'accordion_answer' );
-                
-                    if ( ! $accordion_question || ! $accordion_answer ) continue;
-                ?>
+            <?php foreach ( $accordion_items as $item ) : ?>
 
-                    <details class="accordion__item">
+                <!-- Элемент аккордеона -->
+                <details class="accordion__item">
 
-                        <summary class="accordion__trigger">
-                            <span class="accordion__title"><?php echo esc_html( $accordion_question ); ?></span>
-                        </summary>
+                    <!-- Вопрос -->
+                    <summary class="accordion__trigger">
+                        <span class="accordion__title">
+                            <?php echo esc_html( $item['question'] ); ?>
+                        </span>
+                    </summary>
 
-                        <div class="accordion__content">
-                            <?php echo wp_kses_post( wpautop( $accordion_answer ) ); ?>
-                        </div>
+                    <!-- Ответ -->
+                    <div class="accordion__content">
+                        <?php echo wp_kses_post( wpautop( $item['answer'] ) ); ?>
+                    </div>
 
-                    </details>
+                </details>
 
-                <?php endwhile; ?>
+            <?php endforeach; ?>
 
-            </div>
-        <?php endif; ?>
+        </div>
 
     </div>
 </section>
