@@ -3,11 +3,15 @@
 
 // Текущий производитель
 $brand = $args['current_brand'] ?? null;
-if ( ! $brand ) return;
+if ( ! $brand instanceof WP_Term ) {
+    return;
+}
 
 // Ссылка на производителя
 $brand_link = get_term_link( $brand );
-if ( is_wp_error( $brand_link ) ) return;
+if ( is_wp_error( $brand_link ) ) {
+	return;
+}
 
 // Логотип производителя
 $logo_id = get_field( 'brand_logo', $brand );
@@ -16,21 +20,37 @@ $logo_id = get_field( 'brand_logo', $brand );
 $brand_country = get_field( 'brand_country', $brand );
 
 // Alt-аттрибут для изображения
-$alt_text = 'Логотип производителя' . $brand->name;
+$alt_text = 'Логотип производителя ' . $brand->name;
 
 // Путь к картинке-заглушке
 $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.svg';
+
+// Количество моделей
+$brand_count = (int) $brand->count;
 ?>
 
+<!-- Карточка производителя -->
 <article class="card-brand">
 
 	<!-- Логотип производителя -->
 	<div class="card-brand__picture">
 		
 		<?php if ( $logo_id ) : ?>
-			<?php echo wp_get_attachment_image( $logo_id, 'large', false, [ 'class' => 'card-brand__image', 'alt' => $alt_text, 'loading' => 'lazy'] ); ?>
+			<?php 
+				echo wp_get_attachment_image( $logo_id, 'large', false, [ 
+					'class' => 'card-brand__image',
+					'alt' => $alt_text,
+					'loading' => 'lazy'
+				] ); 
+			?>
 		<?php else : ?>
-			<img src="<?php echo esc_url( $placeholder ); ?>" class="card-brand__image" alt="<?php echo esc_attr( $alt_text ); ?>" loading="lazy" />
+			<!-- Изображение-заглушка -->
+			<img 
+				src="<?php echo esc_url( $placeholder ); ?>" 
+				class="card-brand__image" 
+				alt="<?php echo esc_attr( $alt_text ); ?>" 
+				loading="lazy" 
+			/>
 		<?php endif; ?>
 
 	</div>
@@ -49,17 +69,21 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 		<div class="card-brand__meta">
 			
 			<!-- Страна производителя -->
-			<?php if ( ! empty ( $brand_country ) )  : ?>
+			<?php if ( $brand_country instanceof WP_Term )  : ?>
 				<span class="card-brand__country">
 					<?php echo esc_html( $brand_country->name ); ?>
 				</span>
 			<?php endif; ?>
 			
-			<!-- Кол-во моделей -->
+			<!-- Количество моделей -->
 			<span class="card-brand__count">
 				<?php 
-					echo $brand->count . ' '; 
-					echo my_declension( $brand->count, array('модель', 'модели', 'моделей' ) ); 
+					echo esc_html( 
+						$brand_count . ' ' . brands_declension(
+						$brand_count,
+							[ 'модель', 'модели', 'моделей' ]
+						)
+					);
 				?>
 			</span>
 

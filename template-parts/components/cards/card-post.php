@@ -4,6 +4,12 @@
 // Модификатор-раскладка для карточки статьи
 $layout = $args['layout'] ?? 'standard';
 
+$allowed_layouts = ['standard', 'featured', 'overlay'];
+
+if ( ! in_array( $layout, $allowed_layouts, true ) ) {
+    $layout = 'standard';
+}
+
 // Модификатор размера промо-карточки статьи
 $variant = $args['variant'] ?? 'compact';
 if ( ! in_array( $variant, [ 'featured', 'compact' ], true ) ) {
@@ -28,9 +34,19 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 			<!-- Основное изображение -->
 			<div class="featured-card__media">
 				<?php if ( has_post_thumbnail() ) : ?>
-					<?php the_post_thumbnail( 'large', [ 'class' => 'featured-card__image', 'alt' => $alt_text ] ); ?>
+					<?php 
+						the_post_thumbnail( 'large', [ 
+							'class' => 'featured-card__image',
+							'alt' => $alt_text 
+						] ); 
+					?>
 				<?php else : ?>
-					<img src="<?php echo esc_url( $placeholder ); ?>" class="featured-card__image" alt="Изображение самолёта" />
+					<!-- Изображение-заглушка -->
+					<img 
+						src="<?php echo esc_url( $placeholder ); ?>" 
+						class="featured-card__image" 
+						alt="" 
+					/>
 				<?php endif; ?>
 			</div>
 
@@ -44,14 +60,14 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 
 				<!-- Заголовок статьи -->
 				<h3 class="featured-card__title">
-					<a href="<?php the_permalink(); ?>" class="featured-card__link" title="<?php the_title_attribute(); ?>">
+					<a href="<?php the_permalink(); ?>" class="featured-card__link">
 						<?php the_title(); ?>
 					</a>
 				</h3>
 
 				<!-- Описание статьи -->
 				<div class="featured-card__description">
-					<?php echo wp_trim_words( get_the_excerpt(), 35, '...' ); ?>
+					<?php echo esc_html( wp_trim_words( get_the_excerpt(), 35, '...' ) ); ?>
 				</div>
 
 				<!-- Кнопка статьи -->

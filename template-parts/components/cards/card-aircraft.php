@@ -6,11 +6,19 @@ $plane_id = get_the_ID();
 
 // Определение раскладки карточки
 if ( isset( $args['layout'] ) ) {
-	$layout = $args['layout'];
+    $layout = $args['layout'];
 } elseif ( isset( $args['view'] ) ) {
-	$layout = ( $args['view'] === 'table' ) ? 'horizontal' : 'vertical';
+    $layout = ( $args['view'] === 'table' ) ? 'horizontal' : 'vertical';
+} elseif ( isset( $args['wishlist'] ) && $args['wishlist'] ) {
+    $layout = 'horizontal';
 } else {
-	$layout = 'vertical';
+    $layout = 'vertical';
+}
+
+$allowed_layouts = ['vertical', 'horizontal'];
+
+if ( ! in_array( $layout, $allowed_layouts, true ) ) {
+    $layout = 'vertical';
 }
 
 $card_class = 'card-aircraft card-aircraft--' . $layout;
@@ -38,9 +46,20 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 		
 		<!-- Изображение авиалайнера -->
 		<?php if ( has_post_thumbnail() ) : ?>
-			<?php the_post_thumbnail( 'large', [ 'class' => 'card-aircraft__image', 'alt' => $alt_text, 'loading' => 'lazy' ] ); ?>
+			<?php 
+				the_post_thumbnail( 'large', [ 
+					'class' => 'card-aircraft__image',
+					'alt' => esc_attr( $alt_text ),
+					'loading' => 'lazy' 
+				] ); 
+			?>
 		<?php else : ?> 
-			<img src="<?php echo esc_url( $placeholder); ?>" class="card-aircraft__image" alt="<?php echo esc_attr( $alt_text ); ?>" loading="lazy" />
+			<img 
+				src="<?php echo esc_url( $placeholder); ?>" 
+				class="card-aircraft__image" 
+				alt="<?php echo esc_attr( $alt_text ); ?>" 
+				loading="lazy" 
+			/>
 		<?php endif; ?>
 
 		<div class="card-aircraft__tools">
@@ -77,6 +96,7 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 
 	</div>
 
+	<!-- Контент карточки авиалайнера -->
 	<div class="card-aircraft__body">
 		
 		<!-- Мета-данные авиалайнера -->

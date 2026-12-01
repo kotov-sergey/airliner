@@ -3,7 +3,9 @@
 
 // Получение текущего типа фюзеляжа
 $fuselage_type = $args['current_type'] ?? null;
-if ( ! $fuselage_type ) return;
+if ( ! $fuselage_type instanceof WP_Term ) {
+    return;
+}
 
 // Ссылка на тип фюзеляжа
 $fuselage_type_link = get_term_link( $fuselage_type );
@@ -32,9 +34,19 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 
         <!-- Изображение карточки -->
         <?php if ( $image ) : ?>
-            <?php echo wp_get_attachment_image( $image, 'large', false, ['class' => 'card-fuselage__image', 'alt' => $alt_text] ); ?>
+            <?php 
+                echo wp_get_attachment_image( $image, 'large', false, [
+                    'class' => 'card-fuselage__image',
+                    'alt' => $alt_text,
+                    'loading' => 'lazy',
+                ] ); 
+            ?>
         <?php else : ?>
-            <img src="<?php echo esc_url( $placeholder ); ?>" class="card-fuselage__image" alt="<?php echo esc_attr( $alt_text ); ?>" />
+            <img 
+                src="<?php echo esc_url( $placeholder ); ?>" 
+                class="card-fuselage__image" 
+                alt="<?php echo esc_attr( $alt_text ); ?>" 
+            />
         <?php endif; ?>
 
         <!-- Подпись карточки -->
@@ -48,14 +60,14 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 
         <!-- Заголовок карточки -->
         <h3 class="card-fuselage__title">
-            <a href="<?php echo esc_url( $fuselage_type_link ); ?>" class="card-fuselage__link" aria-label="Перейти на категорию: <?php echo esc_attr( $fuselage_type->name ); ?>">
+            <a href="<?php echo esc_url( $fuselage_type_link ); ?>" class="card-fuselage__link">
                 <?php echo esc_html( $fuselage_type->name ); ?>
             </a>
         </h3>
 
         <!-- Описание карточки -->
         <div class="card-fuselage__description">
-            <?php echo wp_kses_post( $fuselage_type->description ); ?>
+            <?php echo wp_kses_post( wpautop( $fuselage_type->description ) ); ?>
         </div>
 
         <!-- Характеристики карточки -->
@@ -101,12 +113,21 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 
                 <span class="card-fuselage__subtitle">Примеры</span>
 
-                <!-- Тэги для примеров авилайнеров -->
+                <!-- Бейджики авиалайнеров -->
                 <div class="card-fuselage__tags">
                     
                     <?php foreach ( $planes as $plane ) :
+
+                        if ( ! $plane instanceof WP_Post ) {
+                            continue;
+                        }
+
                         $plane_title = get_the_title( $plane );
                         $plane_link = get_permalink( $plane );
+
+                        if ( ! $plane_title ) {
+                            continue;
+                        }
                     ?>
 
                         <?php if ( $plane_link && ! is_wp_error( $plane_link ) ) : ?>

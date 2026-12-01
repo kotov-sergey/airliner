@@ -90,7 +90,12 @@
 
     // Большая кнопка (для Hero-секций, CTA-баннеров)
     &--lg {
-        padding: var(--space-4) var(--space-10);
-        font-size: var(--font-size-lg);
+        padding: var(--space-3) var(--space-6);
+        font-size: var(--font-size-base);
+
+        @media ( min-width: 768px ) {
+            padding: var(--space-4) var(--space-10);
+            font-size: var(--font-size-lg);
+        }
     }    
 }

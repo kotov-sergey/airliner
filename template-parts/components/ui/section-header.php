@@ -49,8 +49,8 @@ $section_classes = [
 
 <div class="<?php echo esc_attr( implode( ' ', $section_classes ) ); ?>">
 
-	<!-- Блок с мета-данными -->
-	<?php if ( $section_number && $section_label ) : ?>
+	<!-- Мета-данные -->
+	<?php if ( $section_number || $section_label ) : ?>
 		<div class="section-header__meta">
 			
 			<?php if ( $section_number ) : ?>
