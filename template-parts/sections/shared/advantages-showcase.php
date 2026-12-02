@@ -71,7 +71,7 @@ elseif ( $card_style === 'horizontal' ) {
 
             <!-- Пустое состояние -->
             <div class="empty-state">
-                <p class="text-muted">Пока не было добавлено карточек преимуществ.</p>
+                <p class="empty-state__text">Пока не было добавлено карточек преимуществ.</p>
             </div>
 
         <?php endif; ?>

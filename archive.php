@@ -42,8 +42,8 @@ get_header();
         <?php else : ?>
 
             <!-- Пустое состояние архива -->
-            <div class="page-archive__empty">
-                <p class="text-muted">В этом разделе пока нет опубликованных статей.</p>
+            <div class="empty-state page-archive__empty">
+                <p class="empty-state__text">В этом разделе пока нет опубликованных статей.</p>
             </div>
 
         <?php endif; ?>

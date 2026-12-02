@@ -30,7 +30,8 @@ $related_query = new WP_Query( $query_args );
             <?php
                 get_template_part( 'template-parts/components/ui/section-header', null, [
                     'data' => [
-                        'header_title' => 'Статьи о ' . $term->name
+                        'header_title' => 'Статьи о ' . $term->name,
+                        'header_description' => 'Посмотрите связанные статьи',
                     ]
                 ] );
             ?>

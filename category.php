@@ -105,9 +105,9 @@ get_header();
     <?php else : ?>
 
         <!-- Пустое состояние -->
-        <section class="section category-empty">
+        <section class="section empty-state category-empty">
             <div class="container">
-                <p class="text-muted">В этой рубрике пока нет записей.</p>
+                <p class="empty-state__text">В этой рубрике пока нет записей.</p>
             </div>
         </section>
 

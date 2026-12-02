@@ -59,8 +59,8 @@ get_header();
         <?php else : ?>
 
             <!-- Пустое состояние -->
-            <div class="page-index__empty">
-                <p class="text-muted">Извините, на данный момент публикаций не найдено.</p>
+            <div class="empty-state">
+                <p class="empty-state__text">Извините, на данный момент публикаций не найдено.</p>
             </div>
 
         <?php endif; ?>

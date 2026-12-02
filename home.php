@@ -139,9 +139,9 @@ get_header();
     <?php else : ?>
 
         <!-- Пустое состояние -->
-        <section class="section blog-empty">
+        <section class="section blog-empty empty-state">
             <div class="container">
-                <p class="text-muted">Извините, на данный момент публикаций не найдено.</p>
+                <p class="empty-state__text">Извините, на данный момент публикаций не найдено.</p>
             </div>
         </section>
 

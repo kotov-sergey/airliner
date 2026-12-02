@@ -31,7 +31,6 @@ if ( $related_query->have_posts() ) :
 		<?php
 			get_template_part( 'template-parts/components/ui/section-header', null, [
 				'data' => [
-					'header_label' => 'Похожие записи',
 					'header_title' => 'Смотрите также',
 					'header_description' => 'Изучите другие статьи на похожую тему.'			
 				]
