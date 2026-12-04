@@ -107,6 +107,16 @@
         }
     }
 
+    &__favorite {
+        .icon-heart {
+            display: block;
+        }
+
+        .icon-remove {
+            display: none;
+        }
+    }
+
     &__link {
         color: inherit;
         text-decoration: none;
@@ -216,6 +226,18 @@
 
     &:hover &__btn {
         background-color: var(--color-action-secondary-bg-hover);
+    }
+
+    &--favorite {
+        .card-aircraft__favorite {
+            .icon-heart {
+                display: none;
+            }
+
+            .icon-remove {
+                display: block;
+            }
+        }
     }
 
     &--vertical {

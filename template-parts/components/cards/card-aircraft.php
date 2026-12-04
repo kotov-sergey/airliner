@@ -9,19 +9,40 @@ if ( isset( $args['layout'] ) ) {
     $layout = $args['layout'];
 } elseif ( isset( $args['view'] ) ) {
     $layout = ( $args['view'] === 'table' ) ? 'horizontal' : 'vertical';
-} elseif ( isset( $args['wishlist'] ) && $args['wishlist'] ) {
+} elseif ( ! empty( $args['wishlist'] ) ) {
     $layout = 'horizontal';
 } else {
     $layout = 'vertical';
 }
 
+// Проверка допустимых раскладок
 $allowed_layouts = ['vertical', 'horizontal'];
 
 if ( ! in_array( $layout, $allowed_layouts, true ) ) {
     $layout = 'vertical';
 }
 
-$card_class = 'card-aircraft card-aircraft--' . $layout;
+// Базовые классы карточки
+$card_classes = [
+    'card-aircraft',
+    'card-aircraft--' . $layout,
+];
+
+// Дополнительные модификаторы
+if ( ! empty( $args['modifier'] ) ) {
+    $modifiers = (array) $args['modifier'];
+
+    foreach ( $modifiers as $modifier ) {
+        $modifier = sanitize_html_class( $modifier );
+
+        if ( $modifier !== '' ) {
+            $card_classes[] = 'card-aircraft--' . $modifier;
+        }
+    }
+}
+
+// Итоговый класс карточки
+$card_class = implode( ' ', $card_classes );
 
 // Модификаторы для характеристик авиалайнера
 $spec_mods = ['clean-icon'];
@@ -41,7 +62,7 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 
 <article class="<?php echo esc_attr( $card_class ); ?>">
 	
-	<!-- Блок для изображения авиалайнера -->
+	<!-- Блок для изображения -->
 	<div class="card-aircraft__picture">
 		
 		<!-- Изображение авиалайнера -->
@@ -53,7 +74,8 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 					'loading' => 'lazy' 
 				] ); 
 			?>
-		<?php else : ?> 
+		<?php else : ?>
+			<!-- Изображение-заглушка -->
 			<img 
 				src="<?php echo esc_url( $placeholder); ?>" 
 				class="card-aircraft__image" 
@@ -73,7 +95,7 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 				aria-pressed="false"
 			>
 
-				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+				<svg xmlns="http://www.w3.org/2000/svg" class="icon-compare" width="24" height="24" fill="none" viewBox="0 0 24 24" aria-hidden="true">
 					<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 12H3M16 6H3M16 18H3M18 9v6M21 12h-6"></path>
 				</svg>
 			</button>
@@ -86,17 +108,24 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 				aria-label="Добавить в избранное"
 				aria-pressed="false"
 			>
-
-				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<!-- Иконка избранного -->
+				<svg xmlns="http://www.w3.org/2000/svg" class="icon-heart" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 					<path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
 				</svg>
+
+				<!-- Иконка крестика -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-remove" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6L6 18" />
+                    <path d="M6 6l12 12" />
+                </svg>
+
 			</button>
 
 		</div>
 
 	</div>
 
-	<!-- Контент карточки авиалайнера -->
+	<!-- Контент карточки -->
 	<div class="card-aircraft__body">
 		
 		<!-- Мета-данные авиалайнера -->
