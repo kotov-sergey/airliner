@@ -163,7 +163,7 @@ export function initCompare() {
 
             const list = getCompareList();
 
-            window.location.href = list.length >= 2
+            window.location.href = list.length >= 1
                 ? `${COMPARE_PAGE_URL}?ids=${list.join(',')}`
                 : COMPARE_PAGE_URL;
         }

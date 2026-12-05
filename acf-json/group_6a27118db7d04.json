@@ -168,7 +168,7 @@
                             },
                             "choices": {
                                 "default": "По умолчанию",
-                                "section--alt": "Белый",
+                                "section--alt": "Альтернативный",
                                 "section--dark": "Тёмно-синий"
                             },
                             "default_value": false,
@@ -373,7 +373,7 @@
                             },
                             "choices": {
                                 "default": "По умолчанию",
-                                "section--alt": "Белый",
+                                "section--alt": "Альтернативный",
                                 "section--dark": "Тёмно-синий"
                             },
                             "default_value": false,
@@ -550,7 +550,7 @@
                             },
                             "choices": {
                                 "default": "По умолчанию",
-                                "section--alt": "Белый",
+                                "section--alt": "Альтернативный",
                                 "section--dark": "Тёмно-синий"
                             },
                             "default_value": false,
@@ -673,7 +673,7 @@
                             },
                             "choices": {
                                 "default": "По умолчанию",
-                                "section--alt": "Белый",
+                                "section--alt": "Альтернативный",
                                 "section--dark": "Тёмно-синий"
                             },
                             "default_value": false,
@@ -716,27 +716,6 @@
                             "layout": "block",
                             "prefix_label": 0,
                             "prefix_name": 0
-                        },
-                        {
-                            "key": "field_6a4e898eb36f5",
-                            "label": "Подзаголовок секции",
-                            "name": "section_subtitle",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
                         },
                         {
                             "key": "field_6a4e899cb36f6",
@@ -821,7 +800,7 @@
                             },
                             "choices": {
                                 "default": "По умолчанию",
-                                "section--alt": "Белый",
+                                "section--alt": "Альтернативный",
                                 "section--dark": "Тёмно-синий"
                             },
                             "default_value": false,
@@ -949,7 +928,7 @@
                             },
                             "choices": {
                                 "default": "По умолчанию",
-                                "section--alt": "Белый",
+                                "section--alt": "Альтернативный",
                                 "section--dark": "Тёмно-синий"
                             },
                             "default_value": false,
@@ -1001,5 +980,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1795642589
+    "modified": 1796480553
 }

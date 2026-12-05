@@ -22,7 +22,7 @@ $plane_ids = array_slice( $plane_ids, 0, 4 );
 $compare_query = null;
 $winners = [];
 
-if ( count( $plane_ids ) >= 2 ) {
+if ( count( $plane_ids ) >= 1 ) {
 
     // Запрос данных авиалайнеров
     $compare_query = new WP_Query( [
@@ -34,7 +34,7 @@ if ( count( $plane_ids ) >= 2 ) {
     ] );
 
     // Проверка найденных авиалайнеров
-    if ( $compare_query->found_posts >= 2 ) {
+    if ( $compare_query->found_posts >= 1 ) {
 
         // Получение ID найденных авиалайнеров
         $valid_plane_ids = wp_list_pluck( $compare_query->posts, 'ID' );
@@ -61,7 +61,7 @@ get_header();
     <section class="section page-compare__content">
         <div class="container">
 
-            <?php if ( $compare_query && $compare_query->found_posts >= 2 ) : ?>
+            <?php if ( $compare_query && $compare_query->found_posts >= 1 ) : ?>
 
                 <!-- Заголовок секции -->
                 <?php
@@ -82,19 +82,11 @@ get_header();
 
                 <?php wp_reset_postdata(); ?>
 
-            <?php elseif ( count( $plane_ids ) >= 2 ) : ?>
-
-                <!-- Заглушка, если выбранные авиалайнеры не найдены -->
-                <div class="empty-state">
-                    <p class="empty-state__text">Не удалось найти как минимум два выбранных авиалайнера.</p>
-                    <a href="<?php echo esc_url( home_url( '/airliners/' ) ); ?>" class="btn btn--primary">Перейти в каталог</a>
-                </div>
-
             <?php else : ?>
 
-                <!-- Заглушка, если выбрано меньше двух авиалайнеров -->
+                <!-- Заглушка, если авиалайнеры не выбраны -->
                 <div class="empty-state">
-                    <p class="empty-state__text">Для сравнения выберите как минимум 2 самолета из каталога.</p>
+                    <p class="empty-state__text">Вы пока не выбрали авиалайнеры для сравнения.</p>
                     <a href="<?php echo esc_url( home_url( '/airliners/' ) ); ?>" class="btn btn--primary">Перейти в каталог</a>
                 </div>
 

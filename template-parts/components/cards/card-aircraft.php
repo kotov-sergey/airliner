@@ -113,7 +113,7 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 					<path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
 				</svg>
 
-				<!-- Иконка крестика -->
+				<!-- Иконка удаления из избранного -->
                 <svg xmlns="http://www.w3.org/2000/svg" class="icon-remove" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M18 6L6 18" />
                     <path d="M6 6l12 12" />

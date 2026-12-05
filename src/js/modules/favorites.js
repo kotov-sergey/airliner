@@ -1,4 +1,4 @@
-// src/js/modules/favorites.js 
+// src/js/modules/favorites.js
 
 import {
     showToast,
@@ -83,12 +83,10 @@ export function updateFavoritesUI() {
     const list = getFavoritesList();
     const count = list.length;
 
-    // Обновление счётчика в шапке.
     document.querySelectorAll('[data-favorites-count]').forEach(counter => {
         counter.textContent = count;
     });
 
-    // Обновление ссылки на страницу избранного.
     document.querySelectorAll('[data-favorites-link]').forEach(link => {
         const url = new URL(link.href);
 
@@ -101,23 +99,31 @@ export function updateFavoritesUI() {
         link.href = url.toString();
     });
 
-    // Обновление кнопок избранного на карточках.
     document.querySelectorAll('.js-favorite-btn').forEach(btn => {
         const btnId = Number(btn.dataset.id);
         const isActive = list.includes(btnId);
+        const isFavoritesPage = btn.closest('.card-aircraft--favorite');
 
-        btn.classList.toggle('is-active', isActive);
+        btn.classList.toggle('is-active', isActive && !isFavoritesPage);
         btn.setAttribute('aria-pressed', String(isActive));
 
         const label = btn.querySelector('.js-favorite-btn-text');
 
         if (label) {
-            label.textContent = isActive ? 'В избранном' : 'В избранное';
+            label.textContent = isFavoritesPage
+                ? 'Удалить из избранного'
+                : isActive
+                    ? 'В избранном'
+                    : 'В избранное';
         }
 
         btn.setAttribute(
             'aria-label',
-            isActive ? 'Удалить из избранного' : 'Добавить в избранное'
+            isFavoritesPage
+                ? 'Удалить авиалайнер из избранного'
+                : isActive
+                    ? 'Убрать из избранного'
+                    : 'Добавить в избранное'
         );
     });
 }
@@ -125,23 +131,21 @@ export function updateFavoritesUI() {
 // Инициализация модуля избранного.
 export function initFavorites() {
     document.addEventListener('click', (e) => {
-        // Добавление или удаление из избранного на карточке.
         const btn = e.target.closest('.js-favorite-btn');
 
         if (btn) {
             e.preventDefault();
 
-            const wasActive = btn.classList.contains('is-active');
-            const isChanged = toggleFavorite(btn.dataset.id);
-
-            if (!isChanged) return;
-
             const isFavoritesPage = document.body.classList.contains(
                 'page-template-page-favorites'
             );
 
-            // Удаление на странице избранного.
-            if (wasActive && isFavoritesPage) {
+            const isActive = getFavoritesList().includes(Number(btn.dataset.id));
+            const isChanged = toggleFavorite(btn.dataset.id);
+
+            if (!isChanged) return;
+
+            if (isFavoritesPage && isActive) {
                 queueToast({
                     message: 'Авиалайнер удалён из избранного',
                     url: FAVORITES_PAGE_URL
@@ -149,16 +153,15 @@ export function initFavorites() {
 
                 const list = getFavoritesList();
 
-                window.location.href = list.length > 0
+                window.location.href = list.length
                     ? `${FAVORITES_PAGE_URL}?ids=${list.join(',')}`
                     : FAVORITES_PAGE_URL;
 
                 return;
             }
 
-            // Добавление или удаление в каталоге и других разделах.
             showToast({
-                message: wasActive
+                message: isActive
                     ? 'Авиалайнер удалён из избранного'
                     : 'Авиалайнер добавлен в избранное',
                 url: FAVORITES_PAGE_URL
@@ -167,7 +170,6 @@ export function initFavorites() {
             return;
         }
 
-        // Удаление авиалайнера отдельной кнопкой.
         const removeBtn = e.target.closest('.js-favorite-remove');
 
         if (removeBtn) {
@@ -184,21 +186,18 @@ export function initFavorites() {
 
             const list = getFavoritesList();
 
-            window.location.href = list.length > 0
+            window.location.href = list.length
                 ? `${FAVORITES_PAGE_URL}?ids=${list.join(',')}`
                 : FAVORITES_PAGE_URL;
         }
     });
 
-    // Обновление интерфейса при изменении списка в текущей вкладке.
     window.addEventListener('favoritesUpdated', updateFavoritesUI);
 
-    // Синхронизация при изменении localStorage в другой вкладке.
     window.addEventListener('storage', (e) => {
         if (e.key === STORAGE_KEY) {
             updateFavoritesUI();
 
-            // На странице избранного обновляем список карточек.
             if (
                 document.body.classList.contains('page-template-page-favorites')
             ) {
@@ -207,6 +206,5 @@ export function initFavorites() {
         }
     });
 
-    // Первоначальная синхронизация интерфейса.
     updateFavoritesUI();
 }

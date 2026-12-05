@@ -203,7 +203,7 @@
                             },
                             "choices": {
                                 "default": "По умолчанию",
-                                "section--alt": "Белый",
+                                "section--alt": "Альтернативный",
                                 "section--dark": "Тёмно-синий"
                             },
                             "default_value": false,
@@ -297,7 +297,7 @@
                             },
                             "choices": {
                                 "default": "По умолчанию",
-                                "section--alt": "Белый",
+                                "section--alt": "Альтернативный",
                                 "section--dark": "Тёмно-синий"
                             },
                             "default_value": false,
@@ -472,7 +472,7 @@
                             },
                             "choices": {
                                 "default": "По умолчанию",
-                                "section--alt": "Белый",
+                                "section--alt": "Альтернативный",
                                 "section--dark": "Тёмно-синий"
                             },
                             "default_value": false,
@@ -558,7 +558,7 @@
                             },
                             "choices": {
                                 "default": "По умолчанию",
-                                "section--alt": "Белый",
+                                "section--alt": "Альтернативный",
                                 "section--dark": "Тёмно-синий"
                             },
                             "default_value": false,
@@ -618,7 +618,7 @@
                             },
                             "choices": {
                                 "default": "По умолчанию",
-                                "section--alt": "Белый",
+                                "section--alt": "Альтернативный",
                                 "section--dark": "Тёмно-синий"
                             },
                             "default_value": false,
@@ -753,5 +753,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1795722192
+    "modified": 1796480023
 }
