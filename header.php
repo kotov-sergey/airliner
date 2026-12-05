@@ -127,11 +127,11 @@
                     <button
                         type="button"
                         class="header__burger" 
-                        aria-label="Открыть меню"
                         aria-expanded="false"
                         aria-controls="header-nav"
                     >
                         <span class="header__burger-icon"></span>
+                        <span class="header__burger-text">Открыть меню</span>
                     </button>
                     
                     <!-- Меню навигации сайта -->

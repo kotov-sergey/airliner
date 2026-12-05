@@ -165,18 +165,18 @@
 
     &__action-count {
         position: absolute;
-        top: -15px;
-        right: -15px;
+        top: -16px;
+        right: -10px;
 
         display: flex;
         align-items: center;
         justify-content: center;
 
-        min-width: var(--space-5);
-        height: var(--space-5);
-        padding-inline: var(--space-1);
+        min-width: 16px;
+        height: 16px;
+        padding-inline: 5px;
 
-        border-radius: var(--radius-full);
+        border-radius: var(--radius-sm);
 
         background-color: var(--color-action-primary);
         color: var(--color-action-primary-text);
@@ -201,6 +201,11 @@
 
         &__actions {
             gap: var(--space-4);
+        }
+
+        &__action-count {
+            top: -10px;
+            right: -18px;
         }
     }
 
@@ -330,10 +335,11 @@
 
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: var(--space-3);
 
-    flex: 0 0 30px;
-    height: 30px;
+    flex: 0 0 auto;
+    min-height: 30px;
 
     background: none;
     border: none;
@@ -358,7 +364,7 @@
     &-icon::after {
         position: absolute;
         left: 0;
-        width: 100%;
+        width: 30px;
         height: 3px;
         background-color: currentColor; 
         border-radius: var(--radius-sm);
@@ -368,8 +374,10 @@
     }
 
     &-icon {
-        top: 50%;
-        transform: translateY(-50%);
+        position: relative;
+        flex: 0 0 30px;
+        top: auto;
+        transform: none;
     }
 
     &-icon::before {

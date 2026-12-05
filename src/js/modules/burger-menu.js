@@ -2,9 +2,10 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const burger = document.querySelector('.header__burger');
+    const burgerText = burger?.querySelector('.header__burger-text');
     const nav = document.querySelector('.header__nav');
 
-    if (!burger || !nav) return;
+    if (!burger || !burgerText || !nav) return;
 
     const desktopMedia = window.matchMedia('(min-width: 1024px)');
 
@@ -14,33 +15,22 @@ document.addEventListener('DOMContentLoaded', () => {
         nav.classList.toggle('active', isOpen);
 
         burger.setAttribute('aria-expanded', String(isOpen));
-        burger.setAttribute(
-            'aria-label',
-            isOpen ? 'Закрыть меню' : 'Открыть меню'
-        );
+        burgerText.textContent = isOpen ? 'Закрыть меню' : 'Открыть меню';
 
-        // Блокировка взаимодействия с закрытым меню
         nav.inert = !isOpen;
     };
 
-    // Начальное состояние
+    // Синхронизация состояния при изменении ширины экрана
     const syncMenu = () => {
         if (desktopMedia.matches) {
-            // На компьютере меню всегда доступно
-            burger.classList.remove('active');
-            nav.classList.remove('active');
-
-            burger.setAttribute('aria-expanded', 'false');
-            burger.setAttribute('aria-label', 'Открыть меню');
-
+            toggleMenu(false);
             nav.inert = false;
         } else {
-            // На мобильных устройствах меню закрыто
             toggleMenu(false);
         }
     };
 
-    // Клик по кнопке
+    // Открытие и закрытие по клику
     burger.addEventListener('click', () => {
         if (desktopMedia.matches) return;
 
@@ -51,10 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Закрытие по Escape
     document.addEventListener('keydown', (event) => {
-        if (
-            event.key === 'Escape' &&
-            burger.classList.contains('active')
-        ) {
+        if (event.key === 'Escape' && burger.classList.contains('active')) {
             toggleMenu(false);
             burger.focus();
         }
@@ -67,9 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Смена мобильного и десктопного режимов
     desktopMedia.addEventListener('change', syncMenu);
 
-    // Инициализация
     syncMenu();
 });
