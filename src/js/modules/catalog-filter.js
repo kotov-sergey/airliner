@@ -1,3 +1,4 @@
+// src/js/modules/catalog-filter.js
 
 document.addEventListener('DOMContentLoaded', () => {
     const filterForm = document.getElementById('airliner-filter');
@@ -32,7 +33,56 @@ document.addEventListener('DOMContentLoaded', () => {
     let suppressResetHandler = false;
 
     // ==========================================
-    // 1. ДВОЙНЫЕ RANGE-СЛАЙДЕРЫ
+    // МОБИЛЬНАЯ ПАНЕЛЬ ФИЛЬТРОВ
+    // ==========================================
+    
+    const filterToggle = document.querySelector('[data-toggle-filters]');
+    const filterToggleText = filterToggle?.querySelector('span');
+    const filterSidebar = filterForm.closest('.catalog-layout__sidebar');
+
+    const mobileMedia = window.matchMedia('(max-width: 991px)');
+
+    const toggleFilters = (isOpen) => {
+        filterSidebar?.classList.toggle('is-visible', isOpen);
+
+        filterForm.inert = !isOpen;
+
+        filterToggle.setAttribute('aria-expanded', String(isOpen));
+
+        filterToggleText.textContent = isOpen
+            ? 'Скрыть фильтры'
+            : 'Фильтры';
+    };
+
+    const syncFilters = () => {
+        if (mobileMedia.matches) {
+            toggleFilters(false);
+        } else {
+            filterSidebar?.classList.remove('is-visible');
+
+            filterForm.inert = false;
+
+            filterToggle.setAttribute('aria-expanded', 'false');
+            filterToggleText.textContent = 'Фильтры';
+        }
+    };
+
+    if (filterToggle && filterToggleText) {
+        filterToggle.addEventListener('click', () => {
+            if (!mobileMedia.matches) return;
+
+            const isOpen = filterToggle.getAttribute('aria-expanded') === 'true';
+
+            toggleFilters(!isOpen);
+        });
+
+        mobileMedia.addEventListener('change', syncFilters);
+
+        syncFilters();
+    }
+
+    // ==========================================
+    // ДВОЙНЫЕ RANGE-СЛАЙДЕРЫ
     // ==========================================
 
     const rangeSliders = [];
@@ -284,7 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // ==========================================
-    // 2. URL И HISTORY API
+    // URL И HISTORY API
     // ==========================================
 
     const updateURL = () => {
@@ -412,7 +462,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // ==========================================
-    // 3. ИНДИКАЦИЯ ЗАГРУЗКИ
+    // ИНДИКАЦИЯ ЗАГРУЗКИ
     // ==========================================
 
     const setLoadMoreLoading = loading => {
@@ -465,7 +515,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // ==========================================
-    // 4. AJAX ЗАПРОСЫ
+    // AJAX ЗАПРОСЫ
     // ==========================================
 
     const fetchAirliners = async (
@@ -608,7 +658,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // ==========================================
-    // 5. СИНХРОНИЗАЦИЯ PILLS
+    // СИНХРОНИЗАЦИЯ PILLS
     // ==========================================
 
     const syncPillsWithForm = () => {
@@ -657,7 +707,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // ==========================================
-    // 6. СОБЫТИЯ ФОРМЫ
+    // СОБЫТИЯ ФОРМЫ
     // ==========================================
 
     // Отправка фильтров.
@@ -698,7 +748,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
-    // 7. ПОКАЗАТЬ ЕЩЁ
+    // ПОКАЗАТЬ ЕЩЁ
     // ==========================================
 
     if (loadMoreBtn) {
@@ -708,7 +758,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
-    // 8. ИСТОРИЯ БРАУЗЕРА
+    // ИСТОРИЯ БРАУЗЕРА
     // ==========================================
 
     window.addEventListener('popstate', () => {
@@ -730,7 +780,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
-    // 9. БЫСТРЫЕ ТАБЛЕТКИ
+    // БЫСТРЫЕ ТАБЛЕТКИ
     // ==========================================
 
     document.addEventListener('click', event => {
@@ -787,7 +837,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
-    // 10. ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА
+    // ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА
     // ==========================================
 
     // Инициализируем слайдеры один раз.

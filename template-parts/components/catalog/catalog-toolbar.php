@@ -128,9 +128,8 @@ if ( isset( $_GET['search'] ) && is_string( $_GET['search'] ) ) {
             <!-- Кнопка мобильных фильтров -->
             <button
                 type="button"
-                class="catalog-toolbar__filter-btn"
+                class="btn btn--secondary catalog-toolbar__filter-btn"
                 data-toggle-filters
-                aria-label="Открыть фильтры"
                 aria-controls="airliner-filter"
                 aria-expanded="false"
             >

@@ -17,6 +17,14 @@
     &__sidebar {
         min-width: 0;
 
+        @media (max-width: 992px) {
+            display: none;
+
+            &.is-visible {
+                display: block;
+            }
+        }
+
         @media (min-width: 1024px) {
             position: sticky;
             top: var(--space-6);
