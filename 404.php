@@ -11,7 +11,7 @@ get_header();
         <div class="container hero-404__inner">
 
             <!-- Изображение секции -->
-            <img src="<?php echo esc_url( get_template_directory_uri() . '/public/images/404-placeholder.png' ); ?>" 
+            <img src="<?php echo esc_url( get_template_directory_uri() . '/public/images/empty-placeholder.png' ); ?>" 
                 alt="Страница не найдена" 
                 class="hero-404__img"
                 width="454"

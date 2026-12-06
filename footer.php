@@ -69,9 +69,8 @@
             <!-- Копирайт сайта -->
 			<div class="footer__copyright">
 				<p class="footer__copy">
-					&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?>
-					<?php echo esc_html( get_bloginfo( 'name' ) ); ?>.
-					Все права защищены.
+					&copy; <?php echo esc_html( get_bloginfo( 'name' ) ); ?>
+					<?php echo esc_html( wp_date( 'Y' ) ); ?>.
 				</p>
 			</div>
 

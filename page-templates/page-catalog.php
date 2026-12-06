@@ -10,6 +10,9 @@ $catalog_title = get_field( 'catalog_title', $page_id ) ?: get_the_title( $page_
 // Получение описания страницы
 $catalog_description = get_field( 'catalog_description', $page_id ) ?: '';
 
+// Получение SEO-текста
+$catalog_seo = get_field( 'catalog_seo', $page_id ) ?: '';
+
 get_header();  
 ?>
 
@@ -44,6 +47,17 @@ get_header();
                 ] 
             );
         ?>
+
+        <!-- SEO-текст каталога -->
+        <?php if ( ! empty( $catalog_seo ) ) : ?>
+            <section class="section section--alt page-catalog__seo">
+                <div class="container container--narrow">
+                    <div class="entry-content">
+                        <?php echo wp_kses_post( $catalog_seo ); ?>
+                    </div>
+                </div>
+            </section>
+        <?php endif; ?>
 
         <!-- Вывод кастомных секций -->
         <?php get_template_part( 'template-parts/builder' ); ?>

@@ -1,6 +1,15 @@
 <?php
 /* Template Name: Сравнение авиалайнеров */
 
+// Получение ID страницы
+$page_id = get_queried_object_id();
+
+// Получение SEO-текста
+$compare_seo = get_field( 'compare_seo', $page_id );
+
+// Получение изображения-заглушки
+$placeholder = get_template_directory_uri() . '/public/images/empty-placeholder.png';
+
 // Получение ID авиалайнеров из адресной строки
 $ids_param = isset( $_GET['ids'] ) && is_string( $_GET['ids'] )
     ? sanitize_text_field( wp_unslash( $_GET['ids'] ) )
@@ -53,7 +62,7 @@ get_header();
     <?php
         get_template_part( 'template-parts/components/pages/page-header', null, [
             'title'            => 'Сравнение авиалайнеров',
-            'description'      => 'Сравнивайте характеристики и значения, выявляющие лучшие авиалайнеры в мире!',
+            'description'      => 'Сопоставляйте технические характеристики пассажирских самолётов и изучайте их особенности, преимущества и различия.',
             'show_breadcrumbs' => true,
         ] );
     ?>
@@ -84,16 +93,39 @@ get_header();
 
             <?php else : ?>
 
-                <!-- Заглушка, если авиалайнеры не выбраны -->
+                <!-- Заглушка, если авиалайнеры не найдены -->
                 <div class="empty-state">
-                    <p class="empty-state__text">Вы пока не выбрали авиалайнеры для сравнения.</p>
-                    <a href="<?php echo esc_url( home_url( '/airliners/' ) ); ?>" class="btn btn--primary">Перейти в каталог</a>
+
+                    <img src="<?php echo esc_url( $placeholder ); ?>" class="empty-state__img" alt="" />
+
+                    <?php if ( ! empty( $plane_ids ) ) : ?>
+                        <p class="empty-state__text">Не удалось найти выбранные авиалайнеры для сравнения.</p>
+                    
+                    <?php else : ?>
+                         <p class="empty-state__text">Вы пока не выбрали авиалайнеры для сравнения.</p>
+                    <?php endif; ?>
+
+                    <a href="<?php echo esc_url( home_url( '/airliners/' ) ); ?>" class="btn btn--primary">
+                        Перейти в каталог
+                    </a>
+                    
                 </div>
 
             <?php endif; ?>
 
         </div>
     </section>
+
+    <!-- SEO-текст сравнения -->
+    <?php if ( ! empty( $compare_seo ) ) : ?>
+        <section class="section section--alt page-compare__seo">
+            <div class="container container--narrow">
+                <div class="entry-content">
+                    <?php echo wp_kses_post( $compare_seo ); ?>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
 
 </main>
 

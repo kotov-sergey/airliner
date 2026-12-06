@@ -1,6 +1,9 @@
 <?php
 /* Template Name: Избранные авиалайнеры */
 
+// Получение изображения-заглушки
+$placeholder = get_template_directory_uri() . '/public/images/empty-placeholder.png';
+
 // Получение ID авиалайнеров из адресной строки
 $ids_param = isset( $_GET['ids'] ) && is_string( $_GET['ids'] )
     ? sanitize_text_field( wp_unslash( $_GET['ids'] ) )
@@ -40,7 +43,7 @@ get_header();
     <?php 
         get_template_part( 'template-parts/components/pages/page-header', null, [
             'title'  => 'Избранные авиалайнеры',
-            'description' => 'Здесь собраны авиалайнеры, которые вы добавили в избранное.',
+            'description' => 'Сохраняйте интересующие вас авиалайнеры в избранном, чтобы быстро возвращаться к ним и просматривать их характеристики.',
             'show_breadcrumbs' => true
             ] 
         );
@@ -61,6 +64,7 @@ get_header();
                     ]);
                 ?>
             
+                <!-- Таблица избранный авиалайнеров -->
                 <div class="l-grid l-grid--4">
                     <?php while ( $favorites_query->have_posts() ) : ?>
                         <?php $favorites_query->the_post(); ?>
@@ -76,9 +80,22 @@ get_header();
             
             <?php else : ?>
 
+                <!-- Заглушка, если авиалайнеры не найдены -->
                 <div class="empty-state">
-                    <p class="empty-state__text">Вы пока не добавили авиалайнеры в избранное.</p>
-                    <a href="<?php echo esc_url( home_url( '/airliners/' ) ); ?>" class="btn btn--primary">Перейти в каталог</a>
+
+                    <img src="<?php echo esc_url( $placeholder ); ?>" class="empty-state__img" alt="" />
+
+                    <?php if ( ! empty( $plane_ids ) ) : ?>
+                        <p class="empty-state__text">Не удалось найти выбранные авиалайнеры.</p>
+
+                    <?php else : ?>
+                        <p class="empty-state__text">Вы пока не добавили авиалайнеры в избранное.</p>
+                    <?php endif; ?>
+
+                    <a href="<?php echo esc_url( home_url( '/airliners/' ) ); ?>" class="btn btn--primary">
+                        Перейти в каталог
+                    </a>
+
                 </div>
 
             <?php endif; ?>
