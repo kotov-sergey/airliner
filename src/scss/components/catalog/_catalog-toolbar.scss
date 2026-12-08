@@ -151,12 +151,12 @@
             background-color var(--transition-color);
 
         &:hover {
-            color: var(--color-icon-accent);
+            color: var(--color-action-primary);
         }
 
         &.is-active {
-            color: var(--color-icon-accent);
-            background-color: var(--color-bg-selected);
+            color: var(--color-action-primary-text);
+            background-color: var(--color-action-primary);
         }
 
         &:focus-visible {
