@@ -1,33 +1,40 @@
 <?php
 // Шаблон авиалайнера: Связанные самолёты
 
-$post_id = get_the_ID(); // Получаем ID текущего поста
-$related_posts = []; // Массив для хранения похожих постов
+// Получение ID текущего поста
+$post_id = get_the_ID();
 
-// Ручной выбор
+// Массив для хранения связанных авиалайнеров
+$related_posts = [];
+
+// Ручной выбор связанных авиалайнеров
 $manual_related = get_field( 'manual_related' );
 
-if ( $manual_related ) {
+if ( ! empty( $manual_related ) ) {
     $related_posts = $manual_related;
-}
+} else {
 
-else {
-    $term_ids = wp_get_post_terms( $post_id, 'body-type', [ 'fields' => 'ids' ] ); // Получаем id типа фюзеляжа текущего поста
+    // Получение типа фюзеляжа текущего самолета
+    $term_ids = wp_get_post_terms( $post_id, 'body-type', [
+        'fields' => 'ids',
+    ] );
 
     if ( ! empty( $term_ids ) && ! is_wp_error( $term_ids ) ) {
 
-
+        // Параметры автоматического подбора
         $args = [
             'post_type' => 'airliner',
+            'post_status' => 'publish',
             'posts_per_page' => 4,
             'orderby' => 'rand',
             'post__not_in' => [$post_id],
-            'tax_query' => [ [
+            'tax_query' => [ 
+                [
                 'taxonomy' => 'body-type',
                 'field' => 'term_id',
                 'terms' => $term_ids,
-                ]
-            ]
+                ],
+            ],
         ];
 
         $related_query = new WP_Query( $args );
@@ -35,38 +42,38 @@ else {
         if ( $related_query->have_posts() ) {
             $related_posts = $related_query->posts;
         }
-
     }
 }
 ?>
 
-<section class="section section-related">
-    <div class="container">
+<!-- Секция: Связанные авиалайнеры -->
+<?php if ( ! empty( $related_posts ) ) : ?>
+    <section class="section section-related">
+        <div class="container">
 
-        <!-- Заголовок секции -->
-        <?php
-            get_template_part( 'template-parts/components/ui/section-header', null, [
-                'number' => '05',
-                'data' => [
-                    'header_label' => 'Похожие модели',
-                    'header_title' => 'Смотрите также',
-                    'header_description' => 'Сравните характеристики, вместимость и дальность полета с главными конкурентами.'                    
-                ]
-            ]);
-        ?>
+            <!-- Заголовок секции -->
+            <?php
+                get_template_part( 'template-parts/components/ui/section-header', null, [
+                    'number' => '05',
+                    'data' => [
+                        'header_label' => 'Похожие модели',
+                        'header_title' => 'Другие самолёты этого типа',
+                        'header_description' => 'Познакомьтесь с другими самолётами аналогичного типа фюзеляжа и сравните их конструктивные особенности и технические характеристики.'                    
+                    ]
+                ]);
+            ?>
 
-        <!-- Сетка похожих записей -->
-        <?php if ( ! empty( $related_posts ) ) : ?>
-
+            <!-- Сетка карточек авиалайнеров -->
             <div class="l-grid l-grid--4">
 
                 <?php
                     global $post;
- 
+
                     foreach ( $related_posts as $post ) :
 
                     setup_postdata( $post );
 
+                        // Компонент карточки авиалайнера
                         get_template_part( 'template-parts/components/cards/card-aircraft' );
 
                     endforeach;
@@ -75,14 +82,7 @@ else {
                 ?>
 
             </div>
-        
-        <?php else : ?>
-        
-            <div class="empty-state">
-                <p class="empty-state__text">Похожих записей пока нет, возможно они появятся в скором времени.</p>
-            </div>
 
-        <?php endif; ?>
-
-    </div>
-</section>
+        </div>
+    </section>
+<?php endif; ?>

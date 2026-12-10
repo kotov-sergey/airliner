@@ -9,7 +9,7 @@ if ( ! empty( $gallery ) && is_array( $gallery ) ) :
     $gallery = array_slice( $gallery, 0, 10 );
 ?>
 
-    <!-- Секция Галерея -->
+    <!-- Секция: Галерея -->
     <section class="section section-gallery">
         <div class="container">
 
@@ -18,9 +18,9 @@ if ( ! empty( $gallery ) && is_array( $gallery ) ) :
                 get_template_part( 'template-parts/components/ui/section-header', null, [
                     'number' => '02',
                     'data' => [
-                        'header_label' => 'Медиа',
-                        'header_title' => 'Галерея самолета',
-                        'header_description' => 'Подборка лучших фотографий в высоком разрешении. От аэродинамики фюзеляжа до компоновки кресел.',
+                        'header_label' => 'Галерея',
+                        'header_title' => 'Фотографии самолёта',
+                        'header_description' => 'Рассмотрите самолёт с разных ракурсов, изучите особенности его внешнего облика, интерьера и конструкции на фотографиях.',
                         'header_theme' => 'inverse',
                     ]
                 ]);

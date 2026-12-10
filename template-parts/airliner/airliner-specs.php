@@ -1,23 +1,24 @@
 <?php
 // Шаблон авиалайнера: Характеристики
 
+// Получение основного списка характеристик
 $config = get_airliner_specs_config();
 
+// Переменная наличия характеристик самолёта
 $has_specs_data = false;
 
+// Проверка на наличие характеристик
 foreach ( $config as $group_key => $group_data ) {
     $acf_group_values = get_field( $group_key );
 
-    if ( $acf_group_values && is_array( $acf_group_values ) ) {
-        if ( ! empty( array_filter( $acf_group_values ) ) ) {
-            $has_specs_data = true;
-            break;
-        }
+    if ( is_array( $acf_group_values ) && ! empty( array_filter( $acf_group_values ) ) ) {
+        $has_specs_data = true;
+        break;
     }
 }
 ?>
 
-<!-- Верстка секции Технические характеристики -->
+<!-- Секция: Технические характеристики -->
 <?php if ( $has_specs_data ) : ?>
     <section class="section section-specs">
         <div class="container">
@@ -29,15 +30,15 @@ foreach ( $config as $group_key => $group_data ) {
                     'data' => [
                         'header_label' => 'Характеристики',
                         'header_title' => 'Технические характеристики',
-                        'header_description' => 'Полный список характеристик ' . get_the_title() .  ' с данными от производителя.'
+                        'header_description' => 'Основные технические и эксплуатационные характеристики самолёта ' . get_the_title() . '.',
                     ]
                 ]);
             ?>
 
-            <!-- Сетка технических характеристик -->
-            <div class="l-grid l-grid--2">
+            <!-- Таблица технических характеристик -->
+            <div class="l-grid l-grid--2 section-specs__grid">
 
-                <!-- Компонент группы характеристик авиалайнера -->
+                <!-- Группа технических характеристик -->
                 <?php get_template_part( 'template-parts/components/data-display/specs-group' ); ?>
 
             </div>

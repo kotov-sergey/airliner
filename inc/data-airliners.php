@@ -38,7 +38,7 @@ function airliner_get_all_brands( $limit = 0 ) {
 	return $brands;
 }
 
-//Получение списка всех терминов для мета-данных карточки
+// Получение списка всех терминов для мета-данных карточки
 function airliner_get_meta_terms( $post_id, $taxonomies = array() ) {
 	$meta_values = array();
 
