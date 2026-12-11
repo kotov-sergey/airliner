@@ -100,9 +100,9 @@ function get_airliner_specs_config() {
 		'specs_performance' => [
 			'label' => 'Производительность',
 			'fields' => [
-				'cruise_speed' => ['label' => 'Крейсерская скорость', 'unit' => 'Mach', 'icon' => 'specs/speed', 'better' => 'max'],
-				'max_speed' => ['label' => 'Макс. скорость', 'unit' => 'Mach', 'icon' => 'specs/speed-max', 'is_key' => true, 'better' => 'max'],
-				'range' => ['label' => 'Дальность полёта', 'unit' => 'км', 'icon' => 'specs/distance', 'is_key' => true, 'better' => 'max'],
+				'cruise_speed' => ['label' => 'Крейс. скорость', 'unit' => 'км/ч', 'icon' => 'specs/speed', 'is_card_key' => true, 'is_detail_key' => true, 'better' => 'max'],
+				'max_speed' => ['label' => 'Макс. скорость', 'unit' => 'км/ч', 'icon' => 'specs/speed-max', 'better' => 'max'],
+				'range' => ['label' => 'Дальность полета', 'unit' => 'км', 'icon' => 'specs/distance', 'is_card_key' => true, 'is_detail_key' => true, 'better' => 'max'],
 				'ceiling' => ['label' => 'Практический потолок', 'unit' => 'м', 'icon' => 'specs/altitude', 'better' => 'max'],
 			]
 		],
@@ -111,10 +111,10 @@ function get_airliner_specs_config() {
 		'specs_weight' => [
 			'label' => 'Масса и загрузка',
 			'fields' => [
-				'mtow' => ['label' => 'Макс. взлётная масса', 'unit' => 'кг', 'icon' => 'specs/weight', 'better' => 'min'],
-				'empty' => ['label' => 'Масса пустого', 'unit' => 'кг', 'icon' => 'specs/weight-light', 'better' => 'min'],
-				'fuel' => ['label' => 'Ёмкость топлива', 'unit' => 'л', 'icon' => 'specs/fuel', 'better' => 'max'],
-				'passengers' => ['label' => 'Вместимость', 'unit' => 'чел.', 'icon' => 'specs/seats', 'is_key' => true, 'better' => 'max'],
+				'mtow' => ['label' => 'Макс. взлётная масса', 'unit' => 'т', 'icon' => 'specs/weight', 'is_card_key' => false, 'is_detail_key' => true, 'better' => 'min'],
+				'empty' => ['label' => 'Масса пустого', 'unit' => 'т', 'icon' => 'specs/weight-light', 'better' => 'min'],
+				'fuel' => ['label' => 'Ёмкость топлива', 'unit' => 'кг', 'icon' => 'specs/fuel', 'better' => 'max'],
+				'passengers' => ['label' => 'Вместимость', 'unit' => 'чел.', 'icon' => 'specs/seats', 'is_card_key' => true, 'is_detail_key' => true, 'better' => 'max'],
 			]
 		],
 		

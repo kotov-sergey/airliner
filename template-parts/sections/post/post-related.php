@@ -7,7 +7,7 @@ $post_id = get_the_ID();
 // Получение выбранных категорий для постов
 $category_ids = wp_get_post_categories( $post_id, ['fields' => 'ids'] );
 
-if ( empty( $category_ids ) || is_wp_error( $category_ids ) ) return;
+if ( empty( $category_ids ) ) return;
 
 // Формирование основного запроса
 $args = [
@@ -15,7 +15,8 @@ $args = [
 	'post__not_in' => [$post_id],
 	'orderby' => 'rand',
 	'posts_per_page' => 3,
-	'ignore_sticky_posts' => 1,
+	'ignore_sticky_posts' => true,
+	'no_found_rows'       => true,
 ];
 
 $related_query = new WP_Query( $args );
@@ -31,14 +32,14 @@ if ( $related_query->have_posts() ) :
 		<?php
 			get_template_part( 'template-parts/components/ui/section-header', null, [
 				'data' => [
-					'header_title' => 'Смотрите также',
-					'header_description' => 'Изучите другие статьи на похожую тему.'			
+					'header_title' => 'Похожие статьи',
+					'header_description' => 'Читайте другие материалы по теме этой публикации.'			
 				]
 			]);
 		?>
 
 		<!-- Сетка похожих записей -->
-		<div class="l-grid l-grid--3">
+		<div class="l-grid l-grid--3 related-posts__grid">
 
 			<?php
 				while ( $related_query->have_posts() ) :

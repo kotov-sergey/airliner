@@ -3,12 +3,15 @@
 
 // Формирование основного запроса
 $term = $args['term'] ?? null;
-if ( !$term ) return;
+if ( ! $term instanceof WP_Term ) {
+    return;
+}
 
 $query_args = [
     'post_type' => 'post',
     'posts_per_page' => 3,
-    'ignore_sticky_posts' => 1,
+    'ignore_sticky_posts' => true,
+    'no_found_rows' => true,
     'tax_query' => [
         [
             'taxonomy' => $term->taxonomy,
@@ -21,7 +24,7 @@ $query_args = [
 $related_query = new WP_Query( $query_args );
 ?>
 
-<!-- Секция статей по определенным рубрикам -->
+<!-- Секция постов по связанному термину -->
 <?php if ( $related_query->have_posts() ) : ?>
     <section class="section related-posts-by-term section--alt">
         <div class="container">
@@ -30,14 +33,14 @@ $related_query = new WP_Query( $query_args );
             <?php
                 get_template_part( 'template-parts/components/ui/section-header', null, [
                     'data' => [
-                        'header_title' => 'Статьи о ' . $term->name,
-                        'header_description' => 'Посмотрите связанные статьи',
+                        'header_title' => 'Материалы по теме',
+                        'header_description' => 'Подборка статей об самолётах, относящихся к этой группе.',
                     ]
                 ] );
             ?>
 
-            <!-- Сетка записей -->
-            <div class="l-grid l-grid--3">
+            <!-- Сетка записей по связанному термину -->
+            <div class="l-grid l-grid--3 related-posts-by-term__grid">
 
                 <?php
                     while ( $related_query->have_posts() ) : $related_query->the_post();

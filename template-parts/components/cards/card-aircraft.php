@@ -153,7 +153,8 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 			<?php
 				get_template_part( 'template-parts/components/data-display/specs-key', null, [
 					'plane_id' => $plane_id,
-					'css_mod' => $spec_mods_string
+					'context' => 'card',
+					'css_mod' => $spec_mods_string,
 				] );
 			?>
 		</div>
