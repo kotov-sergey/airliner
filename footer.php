@@ -109,6 +109,9 @@
 <!-- Плашка куки файлов и метрики -->
 <?php get_template_part( 'template-parts/components/ui/cookie-banner' ); ?>
 
+<!-- Кнопка возвращения наверх -->
+<?php get_template_part( 'template-parts/components/ui/back-to-top' ); ?>
+
 <!-- Плашка уведомления избранных авиалайнеров и сравнения -->
 <?php get_template_part( 'template-parts/components/ui/notification-toast' ); ?>
 

@@ -27,6 +27,7 @@
 @use 'components/ui/section-header';
 @use 'components/ui/notification-toast';
 @use 'components/ui/cookie-banner';
+@use 'components/ui/back-to-top.scss';
 
 // Переиспользуемые карточки
 @use 'components/cards/card-advantage';
