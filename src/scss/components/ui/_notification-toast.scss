@@ -6,6 +6,7 @@
 
     left: 50%;
     bottom: var(--space-6);
+    transform: translate(-50%, 12px);
 
     display: flex;
     align-items: center;
@@ -22,11 +23,10 @@
     box-shadow: 0 4px 16px rgba(var(--rgb-black), 0.12);
 
     opacity: 0;
-    transform: translate(-50%, 12px);
 
     transition:
-        opacity var(--transition-base),
-        transform var(--transition-base);
+        opacity var(--transition-opacity),
+        transform var(--transition-transform);
 
     &.is-visible {
         opacity: 1;

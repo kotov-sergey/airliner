@@ -11,7 +11,8 @@
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Готовые переходы */
-  --transition-color: var(--duration-fast) var(--ease-standard);
+  --transition-color: var(--duration-base) var(--ease-standard);
+  --transition-opacity: var(--duration-base) var(--ease-standard);
   --transition-transform: var(--duration-base) var(--ease-standard);
   --transition-shadow: var(--duration-base) var(--ease-standard);
 }
