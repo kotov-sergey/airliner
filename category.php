@@ -27,13 +27,6 @@ get_header();
         ] );
     ?>
 
-    <!-- Навигация по категориям блога -->
-    <div class="category-tags">
-        <div class="container">
-            <?php get_template_part( 'template-parts/components/navigation/blog-nav' ); ?>
-        </div>
-    </div>    
-
     <!-- Featured-пост -->
     <?php if ( $paged === 1 && have_posts() ) : the_post(); ?>
         <section class="section category-featured">

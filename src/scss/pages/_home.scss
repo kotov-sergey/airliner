@@ -1,0 +1,41 @@
+// Шаблон страницы Блога
+
+.page-blog {
+
+    &__content {
+        padding-top: var(--space-16);
+    }
+
+    .blog-section {
+
+        &:not(:last-child) {
+            margin-bottom: var(--space-12);
+        }
+
+        &__header {
+            margin-bottom: var(--space-8);
+        }
+
+        &__title a {
+            text-decoration: none;
+            color: var(--color-text-heading);
+        }
+
+        &__list {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: var(--grid-gap);
+
+            &--bento:first-child {
+                grid-column: 1 / 2;
+                grid-row: 1 / 2;
+            }
+        }
+
+        &__action {
+            display: flex;
+            justify-content: center;
+            margin-top: var(--space-6);
+        }
+    }
+}
