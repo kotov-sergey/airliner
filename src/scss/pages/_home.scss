@@ -3,13 +3,21 @@
 .page-blog {
 
     &__content {
-        padding-top: var(--space-16);
+        padding-top: var(--space-12);
+
+        @media ( min-width: 768px ) {
+            padding-top: var(--space-16);
+        }
     }
 
     .blog-section {
 
         &:not(:last-child) {
-            margin-bottom: var(--space-12);
+            margin-bottom: var(--space-8);
+
+            @media ( min-width: 768px ) {
+                margin-bottom: var(--space-12);
+            }
         }
 
         &__header {
@@ -19,16 +27,31 @@
         &__title a {
             text-decoration: none;
             color: var(--color-text-heading);
+            transition: color var(--transition-color);
+
+            &:hover {
+                color: var(--color-text-accent);
+            }
         }
 
         &__list {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: var(--grid-gap);
+            grid-template-columns: 1fr;
+            gap: var(--space-4);
 
-            &--bento:first-child {
-                grid-column: 1 / 2;
-                grid-row: 1 / 2;
+            @media ( min-width: 768px ) {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-6);
+
+                &--bento > *:first-child {
+                    grid-column: 1 / 3;
+                    grid-row: 1 / 3;
+                }
+            }
+
+            @media ( min-width: 1024px ) {
+                grid-template-columns: repeat(4, 1fr);
+                gap: var(--space-8);
             }
         }
 
