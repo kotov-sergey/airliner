@@ -18,7 +18,7 @@ $classes = trim( 'section section-recent-posts ' . $section_background );
 // Основной запрос последних публикаций
 $posts_query = new WP_Query( [
 	'post_type'           => 'post',
-	'posts_per_page'      => 3,
+	'posts_per_page'      => 5,
 	'ignore_sticky_posts' => true,
 	'orderby'             => 'DATE',
 	'order'               => 'DESC'
@@ -42,21 +42,13 @@ if ( ! $posts_query->have_posts() ) return;
 	<!-- Сетка последних публикаций -->
 	<?php if ( $posts_query && $posts_query->have_posts() ) : ?>
 
-		<div class="l-bento-grid">
+		<div class="l-grid l-grid--4 l-grid--bento">
 
 			<?php
-				$post_index = 0;
 				while ( $posts_query->have_posts() ) : 
 					$posts_query->the_post();
-
-					$card_variant = ( $post_index === 0 ) ? 'featured' : 'compact';
 				
-					get_template_part( 'template-parts/components/cards/card-post', null, [
-						'layout' => 'overlay',
-						'variant' => $card_variant,
-					] );
-
-					$post_index++;
+					get_template_part( 'template-parts/components/cards/card-post' );
 
 				endwhile; 
 			?>

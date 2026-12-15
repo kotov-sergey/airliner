@@ -48,8 +48,8 @@ get_header();
                         $is_bento = ( $index % 2 === 0 );
 
                         $grid_modifier = $is_bento
-                            ? 'blog-section__list blog-section__list--bento'
-                            : 'blog-section__list';
+                            ? 'l-grid l-grid--4 l-grid--bento blog-section__list'
+                            : 'l-grid l-grid--4 blog-section__list';
 
                         $posts_per_page = $is_bento ? 5 : 4;
 
