@@ -1,10 +1,10 @@
-// Обычная карточка поста
+// Карточка поста
 
 @use '../../abstracts/mixins' as *;
 
 .card-post {
     @include card-shell;
-    
+
     display: flex;
     flex-direction: column;
 
@@ -33,17 +33,26 @@
         transition: transform var(--transition-transform);
     }
 
-    &:hover &__image,
-    &:focus-within &__image {
-        transform: scale(1.1);
+    &__category {
+        position: absolute;
+        z-index: 2;
+
+        top: var(--space-4);
+        left: var(--space-4);
+
+        .pill {
+            padding: var(--space-1) var(--space-2);
+            font-size: var(--font-size-sm);  
+        }
     }
 
     &__content {
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+
         flex-grow: 1;
         gap: var(--space-5);
+
         padding: var(--space-5) var(--space-4) var(--space-4);
     }
 
@@ -62,16 +71,6 @@
         }
     }
 
-    &:hover &__link,
-    &:focus-within &__link {
-        color: var(--color-link);
-    }
-
-    .post-meta {
-        position: relative;
-        z-index: 2;
-    }
-
     &__title {
         font-size: var(--font-size-base);
         font-weight: var(--font-weight-semibold);
@@ -84,8 +83,55 @@
         }
     }
 
+    &__footer {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+
+        margin-top: auto;
+        color: var(--color-text-muted);
+    }
+
+    &__footer time + .post-read-time::before {
+        display: inline-block;
+        padding: 0 var(--space-2);
+        content: "—";
+    }
+
+    // Устройства с мышью
+    @media (hover: hover) and (pointer: fine) {
+        &:hover &__image {
+            transform: scale(1.1);
+        }
+
+        &:hover &__link {
+            color: var(--color-link);
+        }
+    }
+
+    // Фокус клавиатуры
     &:focus-within {
         outline: 2px solid var(--color-focus-ring);
         outline-offset: 3px;
+    }
+
+    &:focus-within &__image {
+        transform: scale(1.1);
+    }
+
+    &:focus-within &__link {
+        color: var(--color-link);
+    }
+
+    // Уменьшение анимации
+    @media (prefers-reduced-motion: reduce) {
+        &__image,
+        &__link {
+            transition: none;
+        }
+
+        &__image {
+            transform: none;
+        }
     }
 }

@@ -34,17 +34,17 @@
 
     /* Модификаторы размеры */
     &--sm {
-        padding: var(--space-1) var(--space-3);
+        padding: var(--space-1) var(--space-2);
         font-size: var(--font-size-xs);
     }
 
     &--md {
-        padding: var(--space-2) var(--space-4);
+        padding: var(--space-2) var(--space-3);
         font-size: var(--font-size-sm);      
     }
 
     &--lg {
-        padding: var(--space-3) var(--space-5);
+        padding: var(--space-3) var(--space-4);
         font-size: var(--font-size-base);
     }
 

@@ -23,25 +23,35 @@
 
     // Автоматическа сетка ( мин. ширина 200px )
     &--auto {
-        grid-template-columns: repeat( auto-fit, minmax(min(100%, 200px), 1fr) );
+        grid-template-columns: repeat( auto-fit, minmax( min( 100%, 200px ), 1fr) );
     }
 
     // Автоматическа сетка ( мин. ширина 240px )
     &--auto-md {
-        grid-template-columns: repeat( auto-fit, minmax(min(100%, 240px), 1fr) );
+        grid-template-columns: repeat( auto-fit, minmax( min( 100%, 240px ), 1fr) );
     }
 
     // Автоматическа сетка ( мин. ширина 360px )
     &--auto-lg {
-        grid-template-columns: repeat( auto-fit, minmax(min(100%, 320px), 1fr) );
+        grid-template-columns: repeat( auto-fit, minmax( min( 100%, 320px ), 1fr) );
     }
 
-    // Bento-сетка
     &--bento {
-        @media ( min-width: 768px ) {
+        @media ( min-width: 1024px ) {
             > *:first-child {
                 grid-column: 1 / 3;
                 grid-row: 1 / 3;
+
+                .card-post__media {
+                    aspect-ratio: auto;
+                    flex: 1 1 auto;
+                    min-height: 0;
+                }
+
+                .card-post__content {
+                    flex: 0 0 auto;
+                    min-height: 8.861rem;
+                }
             }
         }
     }

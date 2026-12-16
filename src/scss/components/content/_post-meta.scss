@@ -1,46 +1,7 @@
-// Компонент мета-данных (для поста)
+// Компонент: Мета-данные поста
 
-.post-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-
-    column-gap: var(--space-4);
-    row-gap: var(--space-2);
-
-    // Размер по умолчанию
+.post-date,
+.post-read-time {
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-normal);
-
-    color: var(--color-text-muted);
-
-    &__date,
-    &__read-time {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-    }
-
-    &__icon {
-        flex-shrink: 0;
-        width: 24px;
-        height: 24px;
-        stroke: currentColor;
-    }
-
-    // Компактный вариант для карточек
-    &--compact {
-        font-size: var(--font-size-xs);
-
-        .post-meta__category {
-            font-size: var(--font-size-xs);
-            padding: var(--space-1) var(--space-2);
-        }
-    }
-
-    // Светлый вариант для тёмных фонов
-    &--inverse {
-        color: var(--color-text-inverse-muted);
-    }
 }
