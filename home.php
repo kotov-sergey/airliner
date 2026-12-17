@@ -25,11 +25,11 @@ get_header();
     ?>
 
     <!-- Основной контент страницы -->
-    <div class="page-blog__content">
+    <div class="blog-content">
         <div class="container">
 
             <?php
-                // Получение родительских рубрик верхнего уровня
+                // Получение родительских категорий верхнего уровня
                 $categories = get_categories( [
                     'taxonomy' => 'category',
                     'parent' => 0,
@@ -53,9 +53,10 @@ get_header();
 
                         $posts_per_page = $is_bento ? 5 : 4;
 
-                        // Запрос последних постов рубрики и её подрубрик
+                        // Запрос последних постов категории и её подкатегорий
                         $posts_query = new WP_Query( [
                             'post_type' => 'post',
+                            'post_status' => 'publish',
                             'posts_per_page' => $posts_per_page,
                             'cat' => $category->term_id,
                             'ignore_sticky_posts' => true,
@@ -65,18 +66,12 @@ get_header();
                         if ( $posts_query->have_posts() ) :
                         ?>
 
-                            <!-- Секция рубрики -->
-                            <section
-                                class="blog-section"
-                                aria-labelledby="blog-category-<?php echo esc_attr( $category->term_id ); ?>"
-                            >
+                            <!-- Секция категории -->
+                            <section class="blog-section" aria-labelledby="blog-category-<?php echo esc_attr( $category->term_id ); ?>">
 
                                 <!-- Заголовок секции -->
                                 <div class="blog-section__header">
-                                    <h2
-                                        class="blog-section__title"
-                                        id="blog-category-<?php echo esc_attr( $category->term_id ); ?>"
-                                    >
+                                    <h2 class="blog-section__title" id="blog-category-<?php echo esc_attr( $category->term_id ); ?>">
                                         <a href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>">
                                             <?php echo esc_html( $category->name ); ?>
                                         </a>
@@ -95,13 +90,10 @@ get_header();
                                     ?>
                                 </div>
 
-                                <!-- Переход в рубрику -->
+                                <!-- Переход в категорию -->
                                 <div class="blog-section__action">
-                                    <a
-                                        href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>"
-                                        class="btn btn--secondary blog-section__button"
-                                    >
-                                        Перейти в рубрику
+                                    <a href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>" class="btn btn--secondary blog-section__button">
+                                        Перейти в категорию
                                     </a>
                                 </div>
 
