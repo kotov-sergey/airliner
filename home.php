@@ -112,12 +112,8 @@ get_header();
         </div>
     </div>
 
-    <!-- Секции конструктора страницы -->
-    <?php
-        get_template_part( 'template-parts/builder', null, [
-            'page_id' => $page_id,
-        ] );
-    ?>
+    <!-- CTA-секция блога -->
+    <?php get_template_part( 'template-parts/components/blog/blog-cta' ); ?>
 
 </main>
 

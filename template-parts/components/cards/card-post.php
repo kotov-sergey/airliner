@@ -27,7 +27,7 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 
         <!-- Категория поста -->
         <div class="card-post__category">
-            <?php get_template_part( 'template-parts/components/content/post-category' ); ?>
+            <?php get_template_part( 'template-parts/components/posts/post-category' ); ?>
         </div>
 
 	</div>
@@ -44,7 +44,7 @@ $placeholder = get_template_directory_uri() . '/public/images/placeholder-image.
 
         <!-- Мета-данные поста -->
         <div class="card-post__footer">
-            <?php get_template_part( 'template-parts/components/content/post-meta' ); ?>
+            <?php get_template_part( 'template-parts/components/posts/post-meta' ); ?>
         </div>
 
 	</div>

@@ -18,9 +18,9 @@ get_header();
     <!-- Шапка страницы -->
     <?php
         get_template_part( 'template-parts/components/pages/page-header', null, [
-            'title'             => $category_title,
-            'description'       => $category_description,
-            'show_breadcrumbs'  => true
+            'title' => $category_title,
+            'description' => $category_description,
+            'show_breadcrumbs' => true
         ] );
     ?>
 
@@ -31,13 +31,14 @@ get_header();
             <?php
                 // Получение всех прямых дочерних подкатегорий
                 $subcategories = get_categories( [
-                    'parent'     => $category->term_id,
-                    'hide_empty' => true,
-                    'orderby'    => 'name',
-                    'order'      => 'ASC',
+                    'parent' => $category->term_id,
+                    'hide_empty' => false,
+                    'orderby' => 'name',
+                    'order' => 'ASC',
                 ] );
 
-                if ( ! empty ( $subcategories ) ) :
+                // Если есть дочерние категории
+                if ( ! empty( $subcategories ) ) :
 
                     $index = 0;
 
@@ -54,18 +55,18 @@ get_header();
 
                         // Запрос записей конкретной подкатегории
                         $posts_query = new WP_Query( [
-                            'post_type'           => 'post',
-                            'post_status'         => 'publish',
-                            'category__in'        => [ $subcategory->term_id ],
-                            'posts_per_page'      => $posts_per_page,
+                            'post_type' => 'post',
+                            'post_status' => 'publish',
+                            'category__in' => [ $subcategory->term_id ],
+                            'posts_per_page' => $posts_per_page,
                             'ignore_sticky_posts' => true,
-                            'no_found_rows'       => true,
+                            'no_found_rows' => true,
                         ] );
 
                         if ( $posts_query->have_posts() ) :
                         ?>
 
-                            <!-- Секция категории -->
+                            <!-- Секция рубрики -->
                             <section class="blog-section" aria-labelledby="blog-category-<?php echo esc_attr( $subcategory->term_id ); ?>">
 
                                 <!-- Заголовок секции -->
@@ -99,24 +100,67 @@ get_header();
                             </section>
 
                             <?php
-                            $index ++;
+                            $index++;
                         endif;
 
                         wp_reset_postdata();
 
                     endforeach;
+
+                else :
+
+                    // Запрос записей текущей категории
+                    $posts_query = new WP_Query( [
+                        'post_type' => 'post',
+                        'post_status' => 'publish',
+                        'cat' => $category->term_id,
+                        'posts_per_page' => 8,
+                        'ignore_sticky_posts' => true,
+                    ] );
+
+                    if ( $posts_query->have_posts() ) :
+                    ?>
+
+                        <!-- Сетка постов конечной категории -->
+                        <div class="l-grid l-grid--4 l-grid--bento blog-section__list" data-category-posts>
+                            <?php
+                                while ( $posts_query->have_posts() ) :
+                                    $posts_query->the_post();
+
+                                    get_template_part( 'template-parts/components/cards/card-post' );
+
+                                endwhile;
+                            ?>
+                        </div>
+
+                        <!-- Кнопка подгрузки -->
+                        <?php if ( $posts_query->max_num_pages > 1 ) : ?>
+                            <div class="blog-section__action">
+                                <button class="btn btn--secondary" type="button" data-load-more>
+                                    Показать ещё
+                                </button>
+                            </div>
+                        <?php endif; ?>
+
+                    <?php else : ?>
+
+                        <!-- Пустая категория -->
+                        <div class="empty-state">
+                            <p class="empty-state__text">В этой категории пока нет публикаций.</p>
+                        </div>
+
+                    <?php endif;
+
+                    wp_reset_postdata();
+
                 endif;
             ?>
 
         </div>
     </div>
 
-    <!-- Секции конструктора страницы -->
-    <?php
-        get_template_part( 'template-parts/builder', null, [
-            'page_id' => 'category_' . $category->term_id,
-        ] );
-    ?>
+    <!-- CTA-секция блога -->
+    <?php get_template_part( 'template-parts/components/blog/blog-cta' ); ?>
 
 </main>
 

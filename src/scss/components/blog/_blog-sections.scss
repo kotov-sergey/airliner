@@ -25,11 +25,6 @@
     &__title a {
         text-decoration: none;
         color: var(--color-text-heading);
-        transition: color var(--transition-color);
-
-        &:hover {
-            color: var(--color-text-accent);
-        }
     }
 
     &__action {

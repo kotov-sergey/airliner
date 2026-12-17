@@ -52,8 +52,12 @@
 
 // Оформление содержимого записей
 @use 'components/content/entry-content';
-@use 'components/content/post-meta';
-@use 'components/content/blog-sections';
+
+// Компоненты постов
+@use 'components/posts/post-meta';
+
+// Оформление блога
+@use 'components/blog/blog-sections';
 
 // Отображение характеристик и данных
 @use 'components/data-display/spec-row';
