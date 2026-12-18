@@ -77,9 +77,9 @@ $cta_target = $args['cta_target'] ?? ''; // Способ перехода CTA-к
             <!-- Мета-данные секции (для записей) -->
             <?php if ( $show_meta ) : ?>
                 <div class="page-header__meta">
-                    <?php get_template_part('template-parts/components/content/post-category' ); ?>
+                    <?php get_template_part('template-parts/components/posts/post-category' ); ?>
 
-                    <?php get_template_part( 'template-parts/components/content/post-meta' ); ?>
+                    <?php get_template_part( 'template-parts/components/posts/post-meta' ); ?>
                 </div>
             <?php endif; ?>
 
