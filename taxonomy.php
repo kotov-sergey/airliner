@@ -30,7 +30,6 @@ get_header();
         get_template_part( 'template-parts/components/pages/page-header', null, [
             'title' => $hero_title,
             'description' => $hero_description,
-            'modifier' => 'page-header--large',
             'show_breadcrumbs' => true
         ] );
     ?>

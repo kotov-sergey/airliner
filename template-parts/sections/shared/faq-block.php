@@ -51,30 +51,12 @@ if ( empty( $accordion_items ) ) return;
         ?>
 
         <!-- Аккордеон (вопрос-ответ) -->
-        <div class="accordion l-grid l-grid--2 faq-block__accordion">
-
-            <?php foreach ( $accordion_items as $item ) : ?>
-
-                <!-- Элемент аккордеона -->
-                <details class="accordion__item">
-
-                    <!-- Вопрос -->
-                    <summary class="accordion__trigger">
-                        <span class="accordion__title">
-                            <?php echo esc_html( $item['question'] ); ?>
-                        </span>
-                    </summary>
-
-                    <!-- Ответ -->
-                    <div class="accordion__content">
-                        <?php echo wp_kses_post( wpautop( $item['answer'] ) ); ?>
-                    </div>
-
-                </details>
-
-            <?php endforeach; ?>
-
-        </div>
+        <?php
+            get_template_part( 'template-parts/components/ui/accordion', null, [
+                'items' => $accordion_items,
+                'classes' => 'faq-block__grid',
+            ] );
+        ?>
 
     </div>
 </section>

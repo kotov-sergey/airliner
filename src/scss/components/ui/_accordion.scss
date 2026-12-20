@@ -2,6 +2,12 @@
 
 .accordion {
 
+    gap: var(--space-4);
+
+    @media ( min-width: 768px ) {
+        gap: var(--space-6);
+    }
+
     &__item {
         background-color: var(--color-bg-surface);
 

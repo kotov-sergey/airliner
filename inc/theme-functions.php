@@ -27,7 +27,7 @@ function airliner_get_reading_time( $post_id = null ) {
 		$minutes = 1;
 	}
 
-	return $minutes . ' мин';
+	return $minutes . ' мин чтения';
 }
 
 // Функция получения svg иконки для характеристики
@@ -81,8 +81,8 @@ add_filter( 'rank_math/frontend/breadcrumb/items', function( $crumbs, $class ) {
     // Для одиночного самолета и его таксономий вставляем "Авиалайнеры"
     if ( is_singular( 'airliner' ) || is_tax( [ 'body-type', 'airliner-status', 'country' ] ) ) {
         $airliners_crumb = [
-            'Авиалайнеры',
-            home_url( '/airliners/' ),
+            'Самолёты',
+            home_url( '/planes/' ),
             'hide_in_schema' => false
         ];
         array_splice( $crumbs, 1, 0, [ $airliners_crumb ] );

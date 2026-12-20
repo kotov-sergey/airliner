@@ -50,7 +50,7 @@ $section_classes = [
 <div class="<?php echo esc_attr( implode( ' ', $section_classes ) ); ?>">
 
 	<!-- Мета-данные -->
-	<?php if ( $section_number || $section_label ) : ?>
+	<?php if ( $section_number && $section_label ) : ?>
 		<div class="section-header__meta">
 			
 			<?php if ( $section_number ) : ?>

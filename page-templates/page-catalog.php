@@ -1,5 +1,5 @@
 <?php
-/* Template Name: Каталог авиалайнеров */
+/* Template Name: Каталог самолётов */
 
 // Получение ID страницы
 $page_id = get_queried_object_id();
@@ -29,7 +29,7 @@ get_header();
             ] );
         ?>
 
-        <!-- Компонент каталога авиалайнеров -->
+        <!-- Компонент каталога самолётов -->
         <?php
             get_template_part( 'template-parts/sections/catalog/catalog', null, 
                 [

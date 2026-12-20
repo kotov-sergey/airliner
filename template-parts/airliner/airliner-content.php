@@ -5,7 +5,7 @@ $content = get_the_content();
 if ( trim( wp_strip_all_tags( $content ) ) !== '' ) :
 ?>
     <!-- Секция: Контент -->
-    <section class="section section-content section--alt">
+    <section class="section airliner-content section--alt">
         <div class="container container--narrow">
   
             <!-- Заголовок секции -->

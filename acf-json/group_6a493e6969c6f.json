@@ -76,7 +76,7 @@
             {
                 "param": "page_template",
                 "operator": "==",
-                "value": "page-landing.php"
+                "value": "page-templates\/page-landing.php"
             }
         ]
     ],
@@ -89,5 +89,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1785000162
+    "modified": 1797798291
 }

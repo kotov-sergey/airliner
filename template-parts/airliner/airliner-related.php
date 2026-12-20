@@ -48,13 +48,13 @@ if ( ! empty( $manual_related ) ) {
 
 <!-- Секция: Связанные авиалайнеры -->
 <?php if ( ! empty( $related_posts ) ) : ?>
-    <section class="section section-related">
+    <section class="section airliner-related section--alt">
         <div class="container">
 
             <!-- Заголовок секции -->
             <?php
                 get_template_part( 'template-parts/components/ui/section-header', null, [
-                    'number' => '05',
+                    'number' => '06',
                     'data' => [
                         'header_label' => 'Похожие модели',
                         'header_title' => 'Другие самолёты этого типа',
@@ -64,7 +64,7 @@ if ( ! empty( $manual_related ) ) {
             ?>
 
             <!-- Сетка карточек авиалайнеров -->
-            <div class="l-grid l-grid--4">
+            <div class="l-grid l-grid--4 airliner-related__grid">
 
                 <?php
                     global $post;

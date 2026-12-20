@@ -1,5 +1,5 @@
 <?php
-/* Template Name: Производители авиалайнеров */
+/* Template Name: Производители самолётов */
 
 // Получение заголовка страницы
 $page_title = get_field( 'page_title' ) ?: get_the_title();
@@ -62,6 +62,9 @@ get_header();
             </div>
         </section>
     <?php endif; ?>
+
+    <!-- Вывод кастомных секций -->
+    <?php get_template_part( 'template-parts/builder' ); ?>
 
 </main>
 

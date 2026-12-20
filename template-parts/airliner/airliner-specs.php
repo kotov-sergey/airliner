@@ -20,7 +20,7 @@ foreach ( $config as $group_key => $group_data ) {
 
 <!-- Секция: Технические характеристики -->
 <?php if ( $has_specs_data ) : ?>
-    <section class="section section-specs">
+    <section class="section airliner-specs">
         <div class="container">
     
             <!-- Заголовок секции -->
@@ -36,7 +36,7 @@ foreach ( $config as $group_key => $group_data ) {
             ?>
 
             <!-- Таблица технических характеристик -->
-            <div class="l-grid l-grid--2 section-specs__grid">
+            <div class="l-grid l-grid--2 airliner-specs__grid">
 
                 <!-- Группа технических характеристик -->
                 <?php get_template_part( 'template-parts/components/data-display/specs-group' ); ?>

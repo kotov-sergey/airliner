@@ -20,6 +20,9 @@ get_header();
 		<!-- Основной контент -->
 		<?php get_template_part( 'template-parts/airliner/airliner', 'content' ); ?>
 
+		<!-- Частые вопросы -->
+		<?php get_template_part( 'template-parts/airliner/airliner', 'faq' ); ?>
+
 		<!-- Похожие авиалайнеры -->
 		<?php get_template_part( 'template-parts/airliner/airliner', 'related' ); ?>
 	

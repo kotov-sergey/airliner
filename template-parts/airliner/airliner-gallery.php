@@ -10,7 +10,7 @@ if ( ! empty( $gallery ) && is_array( $gallery ) ) :
 ?>
 
     <!-- Секция: Галерея -->
-    <section class="section section-gallery">
+    <section class="section airliner-gallery">
         <div class="container">
 
             <!-- Заголовок секции -->
@@ -27,7 +27,7 @@ if ( ! empty( $gallery ) && is_array( $gallery ) ) :
             ?>
 
             <!-- Сетка галереи -->
-            <div class="l-grid l-grid--auto-lg section-gallery__grid">
+            <div class="l-grid l-grid--auto-lg airliner-gallery__grid">
                 
                 <?php foreach ( $gallery as $image ) :
 

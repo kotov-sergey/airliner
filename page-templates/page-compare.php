@@ -1,5 +1,5 @@
 <?php
-/* Template Name: Сравнение авиалайнеров */
+/* Template Name: Сравнение самолётов */
 
 // Получение ID страницы
 $page_id = get_queried_object_id();
@@ -10,7 +10,7 @@ $compare_seo = get_field( 'compare_seo', $page_id );
 // Получение изображения-заглушки
 $placeholder = get_template_directory_uri() . '/public/images/empty-placeholder.png';
 
-// Получение ID авиалайнеров из адресной строки
+// Получение ID самолётов из адресной строки
 $ids_param = isset( $_GET['ids'] ) && is_string( $_GET['ids'] )
     ? sanitize_text_field( wp_unslash( $_GET['ids'] ) )
     : '';
@@ -24,7 +24,7 @@ $plane_ids = array_filter( $plane_ids );
 $plane_ids = array_unique( $plane_ids );
 $plane_ids = array_values( $plane_ids );
 
-// Ограничение максимального количества авиалайнеров
+// Ограничение максимального количества самолётов
 $plane_ids = array_slice( $plane_ids, 0, 4 );
 
 // Подготовка данных сравнения
@@ -33,7 +33,7 @@ $winners = [];
 
 if ( count( $plane_ids ) >= 1 ) {
 
-    // Запрос данных авиалайнеров
+    // Запрос данных самолётов
     $compare_query = new WP_Query( [
         'post_type'      => 'airliner',
         'post_status'    => 'publish',
@@ -42,13 +42,13 @@ if ( count( $plane_ids ) >= 1 ) {
         'posts_per_page' => count( $plane_ids ),
     ] );
 
-    // Проверка найденных авиалайнеров
+    // Проверка найденных самолётов
     if ( $compare_query->found_posts >= 1 ) {
 
-        // Получение ID найденных авиалайнеров
+        // Получение ID найденных самолётов
         $valid_plane_ids = wp_list_pluck( $compare_query->posts, 'ID' );
 
-        // Данные лучших характеристик авиалайнеров
+        // Данные лучших характеристик самолётов
         $winners = get_airliner_compare_winners( $valid_plane_ids );
     }
 }
@@ -61,7 +61,7 @@ get_header();
     <!-- Hero-секция -->
     <?php
         get_template_part( 'template-parts/components/pages/page-header', null, [
-            'title'            => 'Сравнение авиалайнеров',
+            'title'            => 'Сравнение самолётов',
             'description'      => 'Сопоставляйте технические характеристики пассажирских самолётов и изучайте их особенности, преимущества и различия.',
             'show_breadcrumbs' => true,
         ] );
@@ -76,12 +76,12 @@ get_header();
                 <?php
                     get_template_part( 'template-parts/components/ui/section-header', null, [
                         'data' => [
-                            'header_title' => 'Результаты сравнения авиалайнеров',
+                            'header_title' => 'Результаты сравнения самолётов',
                         ],
                     ] );
                 ?>
 
-                <!-- Таблица сравнения авиалайнеров -->
+                <!-- Таблица сравнения самолётов -->
                 <?php
                     get_template_part( 'template-parts/components/comparison/compare-table', null, [
                         'query'   => $compare_query,
@@ -93,19 +93,19 @@ get_header();
 
             <?php else : ?>
 
-                <!-- Заглушка, если авиалайнеры не найдены -->
+                <!-- Заглушка, если самолёты не найдены -->
                 <div class="empty-state">
 
                     <img src="<?php echo esc_url( $placeholder ); ?>" class="empty-state__img" alt="" />
 
                     <?php if ( ! empty( $plane_ids ) ) : ?>
-                        <p class="empty-state__text">Не удалось найти выбранные авиалайнеры для сравнения.</p>
+                        <p class="empty-state__text">Не удалось найти выбранные самолёты для сравнения.</p>
                     
                     <?php else : ?>
-                         <p class="empty-state__text">Вы пока не выбрали авиалайнеры для сравнения.</p>
+                         <p class="empty-state__text">Вы пока не выбрали самолёты для сравнения.</p>
                     <?php endif; ?>
 
-                    <a href="<?php echo esc_url( home_url( '/airliners/' ) ); ?>" class="btn btn--primary">
+                    <a href="<?php echo esc_url( home_url( '/planes/' ) ); ?>" class="btn btn--primary">
                         Перейти в каталог
                     </a>
                     
