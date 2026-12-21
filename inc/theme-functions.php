@@ -2,7 +2,7 @@
 // Универсальные функции-помощники
 
 // Функция склонения для подсчета моделей
-function brands_declension( $number, $titles ) {
+function airliner_declension( $number, $titles ) {
     $cases = array( 2, 0, 1, 1, 1, 2 );
     return $titles[ ($number % 100 > 4 && $number % 100 < 20) ? 2 : $cases[min($number % 10, 5)] ];
 }

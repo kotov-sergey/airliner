@@ -79,7 +79,7 @@ $brand_count = (int) $brand->count;
 			<span class="card-brand__count">
 				<?php 
 					echo esc_html( 
-						$brand_count . ' ' . brands_declension(
+						$brand_count . ' ' . airliner_declension(
 						$brand_count,
 							[ 'модель', 'модели', 'моделей' ]
 						)

@@ -1,0 +1,43 @@
+// Шаблон страницы производителей
+
+.page-brands {
+
+    .country-group {
+        display: flex;
+        flex-direction: column;
+
+        align-items: flex-start;
+        gap: var(--space-4);
+
+        border-top: 1px solid var(--color-border);
+        padding-top: var(--space-4);
+
+        @media ( min-width: 768px ) {
+            align-items: center;
+            flex-direction: row;
+            gap: var(--space-8);
+        }
+
+        &__header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--space-2);
+
+            @media ( min-width: 768px ) {
+                gap: var(--space-3);
+            }
+        }
+
+        &__count {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-muted);
+        }
+    }
+
+    .brands-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+}
