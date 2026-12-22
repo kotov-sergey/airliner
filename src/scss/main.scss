@@ -28,6 +28,7 @@
 @use 'components/ui/notification-toast';
 @use 'components/ui/cookie-banner';
 @use 'components/ui/back-to-top.scss';
+@use 'components/ui/swiper-gallery.scss';
 
 // Переиспользуемые карточки
 @use 'components/cards/card-advantage';
@@ -35,7 +36,6 @@
 @use 'components/cards/card-brand';
 @use 'components/cards/card-fuselage';
 @use 'components/cards/card-post';
-@use 'components/cards/card-gallery';
 
 // Элементы каталога авиалайнеров
 @use 'components/catalog/catalog-filters';

@@ -1,4 +1,4 @@
-// Инициализация галереи Glighbox
+// Инициализация галереи Glightbox
 import GLightbox from 'glightbox';
 import 'glightbox/dist/css/glightbox.min.css';
 

@@ -2,11 +2,22 @@
 // Шаблон авиалайнера: Галерея
 
 // Получение поля галереи
-$gallery = get_field( 'airliner_gallery' );
+$raw_gallery = get_field( 'airliner_gallery' );
 
-// Ограничение максимального кол-ва изображений
-if ( ! empty( $gallery ) && is_array( $gallery ) ) :
-    $gallery = array_slice( $gallery, 0, 10 );
+// Проверка на валидность и ограничение до 10 шт.
+$gallery = [];
+if ( ! empty( $raw_gallery ) && is_array( $raw_gallery ) ) {
+    foreach( $raw_gallery as $item ) {
+        if ( ! empty( $item['ID']) && ! empty( $item['url'] ) ) {
+            $gallery[] = $item;
+        }
+        if ( count( $gallery ) >= 10 ) {
+            break;
+        }
+    }
+}
+
+if ( ! empty( $gallery ) ) :
 ?>
 
     <!-- Секция: Галерея -->
@@ -26,69 +37,88 @@ if ( ! empty( $gallery ) && is_array( $gallery ) ) :
                 ]);
             ?>
 
-            <!-- Сетка галереи -->
-            <div class="l-grid l-grid--auto-lg airliner-gallery__grid">
-                
-                <?php foreach ( $gallery as $image ) :
+            <!-- Галерея авиалайнера -->
+            <div class="gallery-slider">
 
-                    // Получение данных изображения
-                    $image_id = absint( $image['ID'] ?? 0 ); // ID-изображения
-                    $image_url = $image['url'] ?? '';  // Полный путь к изображению
-                    $image_alt = $image['alt'] ?? ''; // Alt-атрибут
-                    $image_caption = $image['caption'] ?? ''; // Подпись
+                <!-- Основной слайдер -->
+                <div class="swiper main-swiper">
+                    <div class="swiper-wrapper">
 
-                    // Проверка наличия изображения
-                    if ( ! $image_id || ! $image_url ) {
-                        continue;
-                    }
-                ?>
-
-                    <!-- Карточка изображения -->
-                    <a 
-                        href="<?php echo esc_url( $image_url ); ?>"
-                        class="card-gallery glightbox"
-                        data-gallery="plane-gallery"
-                        data-description="<?php echo esc_attr( $image_caption ); ?>"
-                    >
-
-                        <!-- Изображение -->
-                        <?php 
-                            echo wp_get_attachment_image( 
-                                $image_id,
-                                'large',
-                                false,
-                                [
-                                    'alt' => $image_alt,
-                                    'loading' => 'lazy',
-                                    'decoding' => 'async',
-                                
-                                ]
-                            );
+                        <?php foreach( $gallery as $index => $image ) :
+                            // Получение данных изображения
+                            $image_id = absint( $image['ID'] ); // ID изображения
+                            $image_url = $image['url'];  // Полный путь к изображению
+                            $image_alt = $image['alt'] ?? ''; // Alt-атрибут изображения
+                            $image_caption = $image['caption'] ?? ''; // Подпись изображения
                         ?>
 
-                        <!-- Оверлей с иконкой -->
-                        <div class="card-gallery__overlay">
-                            <svg 
-                                xmlns="http://www.w3.org/2000/svg" 
-                                width="24" 
-                                height="24" 
-                                viewBox="0 0 24 24" 
-                                fill="none" 
-                                stroke="currentColor" 
-                                stroke-width="2" 
-                                stroke-linecap="round" 
-                                stroke-linejoin="round"
-                            >
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                <line x1="8" y1="11" x2="14" y2="11"></line>
-                            </svg>
+                            <div class="swiper-slide">
+
+                                <!-- Изображение основного слайдера -->
+                                <a 
+                                    href="<?php echo esc_url( $image_url ); ?>"
+                                    class="card-gallery glightbox"
+                                    data-gallery="plane-gallery"
+                                    data-description="<?php echo esc_attr( $image_caption ); ?>"
+                                >
+
+                                    <!-- Вывод изображения -->
+                                    <?php 
+                                        echo wp_get_attachment_image( 
+                                            $image_id,
+                                            'large',
+                                            false,
+                                            [
+                                                'alt' => $image_alt,
+                                                'loading' => $index === 0 ? 'eager' : 'lazy',
+                                                'decoding' => 'async',
+                                            
+                                            ]
+                                        );
+                                    ?>
+
+                                </a>
+
+                            </div>
+
+                        <?php endforeach; ?>
+
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+
+                <!-- Слайдер с миниатюрами -->
+                <?php if ( count( $gallery ) > 1 ) : ?>
+                    <div class="swiper thumbs-swiper">
+                        <div class="swiper-wrapper">
+                            
+                            <?php foreach( $gallery as $image ) :
+                                $image_id = absint( $image['ID'] );
+                                $image_alt = $image['alt'] ?? '';
+                            ?>
+
+                                <div class="swiper-slide">
+                                    <!-- Миниатюра основого изображения -->
+                                    <?php 
+                                        echo wp_get_attachment_image( 
+                                            $image_id,
+                                            'medium',
+                                            false,
+                                            [
+                                                'alt'      => $image_alt,
+                                                'loading'  => 'lazy',
+                                                'decoding' => 'async',
+                                            ]
+                                        );
+                                    ?>
+                                </div>
+                            
+                            <?php endforeach; ?>
+
                         </div>
-
-                    </a>
-
-                <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
 
             </div>
 
