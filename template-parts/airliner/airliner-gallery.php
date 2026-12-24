@@ -106,7 +106,7 @@ if ( ! empty( $gallery ) ) :
                                             'medium',
                                             false,
                                             [
-                                                'alt'      => $image_alt,
+                                                'alt'      => '',
                                                 'loading'  => 'lazy',
                                                 'decoding' => 'async',
                                             ]
