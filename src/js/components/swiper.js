@@ -7,7 +7,6 @@ import 'swiper/css/thumbs';
 import 'swiper/css/free-mode';
 import 'swiper/css/grid';
 
-// Инициализируем слайдер с миниатюрами
 const thumbsSwiper = new Swiper('.thumbs-swiper', {
     modules: [FreeMode, Grid],
     spaceBetween: 10,
@@ -22,7 +21,6 @@ const thumbsSwiper = new Swiper('.thumbs-swiper', {
     watchSlidesProgress: true,
 
     breakpoints: {
-
         768: {
             slidesPerView: 4,
         },
@@ -31,21 +29,22 @@ const thumbsSwiper = new Swiper('.thumbs-swiper', {
             slidesPerView: 2,
 
             grid: {
-                rows: 4,
+                rows: 5,
                 fill: 'row',
             },
         },
     },
-} );
+});
 
-// Инициализируем основной слайдер, передавая ему миниатюры
-const mainSwiper = new Swiper( '.main-swiper', {
+const mainSwiper = new Swiper('.main-swiper', {
     modules: [Navigation, Thumbs],
+
     navigation: {
         nextEl: '.swiper-button-next',
         prevEl: '.swiper-button-prev',
     },
+
     thumbs: {
         swiper: thumbsSwiper,
     },
-} );
+});
