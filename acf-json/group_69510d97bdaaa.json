@@ -54,7 +54,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "100",
+                "width": "70",
                 "class": "",
                 "id": ""
             },
@@ -64,6 +64,23 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_6b2fe36d3b172",
+            "label": "Ссылка секции",
+            "name": "header_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "30",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "allow_in_bindings": 0
         },
         {
             "key": "field_6a662b419d0b5",
@@ -98,7 +115,7 @@
         },
         {
             "key": "field_6aea246f89590",
-            "label": "Текст заголовка",
+            "label": "Фон секции",
             "name": "header_theme",
             "aria-label": "",
             "type": "select",
@@ -138,8 +155,8 @@
                 "id": ""
             },
             "choices": {
-                "row": "Строка",
-                "column": "Столбец"
+                "left": "Лево",
+                "center": "Центр"
             },
             "default_value": "",
             "return_format": "value",
@@ -173,5 +190,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796480393
+    "modified": 1798302750
 }

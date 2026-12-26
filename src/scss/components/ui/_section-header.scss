@@ -39,10 +39,26 @@
         color: var(--color-text-accent);
     }
 
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        align-items: flex-start;
+
+        @media ( min-width: 768px ) {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between; 
+        }
+    }
+
     &__content {
         display: flex;
         flex-direction: column;
         gap: var(--space-4);
+
+        min-width: 0;
+        max-width: 768px;
     }
 
     &__title {
@@ -53,6 +69,51 @@
     &__description {
         color: var(--color-text-secondary);
         text-wrap: pretty;
+    }
+
+    &__action {
+        flex-shrink: 0;
+    }
+
+    &__link {
+        display: inline-flex;
+        white-space: nowrap;
+        align-items: center;
+        gap: var(--space-2);
+
+        color: var(--color-text-accent);
+        text-decoration: none;
+        font-weight: var(--font-weight-medium);
+
+        transition: color var(--transition-color);
+
+        &:hover {
+            color: var(--color-link-hover);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-border-accent);
+            outline-offset: 4px;
+            border-radius: var(--radius-sm);
+        }
+    }
+
+    // Модификатор: по центру
+    &--center {
+        align-items: center;
+
+        .section-header__content {
+            align-items: center;
+            text-align: center;
+        }
+        
+        .section-header__wrapper {
+            align-items: center;
+        }
+
+        .section-header__action {
+            align-self: center;
+        }
     }
 
     // Модификатор: в тёмных секциях
@@ -73,36 +134,13 @@
         .section-header__description {
             color: var(--color-text-inverse-muted);
         }
-    }
 
-    // Модификатор: в строку, если есть мета
-    &--row {
-        @media (min-width: 768px) {
-            .section-header__content {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
+        .section-header__link {
+            color: var(--color-text-inverse);
+
+            &:hover {
+                color: var(--color-text-inverse-muted);
             }
-
-            .section-header__description {
-                max-width: 512px;
-            }
-        }
-    }
-
-    // Модификатор: в столбец, если нет мета
-    &--column {
-        align-items: center;
-        text-align: center;
-
-        gap: var(--space-2);
-
-        .section-header__content {
-            align-items: center;
-        }
-
-        .section-header__description {
-            max-width: 768px;
         }
     }
 }

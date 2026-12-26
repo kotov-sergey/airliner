@@ -58,6 +58,8 @@
         flex-wrap: wrap;
         gap: var(--space-4);
 
-        margin-top: var(--space-4);
+        @media ( min-width: 768px ) {
+            margin-top: var(--space-4);
+        }
     }
 }
