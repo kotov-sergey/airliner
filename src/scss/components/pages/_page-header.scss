@@ -73,24 +73,34 @@
             display: inline-block;
             padding: 0 var(--space-2);
             content: "—";
-
         }
     }
 
     &__title {
+        font-size: var(--font-size-3xl);
+        line-height: var(--line-height-tighter);
+        letter-spacing: var(--letter-spacing-tight);
+
         color: var(--color-text-inverse);
         text-wrap: balance;
+
+        @media (min-width: 768px) {
+            font-size: var(--font-size-4xl);
+        }
+
+        @media (min-width: 1024px) {
+            font-size: var(--font-size-5xl);
+        }
     }
 
     &__description {
-        p, ul, ol {
-            font-size: var(--font-size-base);
-            color: var(--color-text-inverse-muted);
-            text-wrap: pretty;
+        font-size: var(--font-size-base);
+        line-height: var(--line-height-relaxed);
+        color: var(--color-text-inverse-muted);
+        text-wrap: pretty;
 
-            @media (min-width: 1024px) {
-                font-size: var(--font-size-lg);
-            }
+        @media (min-width: 1024px) {
+            font-size: var(--font-size-lg);
         }
     }
 
@@ -98,6 +108,11 @@
         display: flex;
         flex-wrap: wrap;
         gap: var(--space-4);
+    }
+
+    &__aside {
+        width: 100%;
+        min-width: 0;
     }
 
     &__scroll-btn {
@@ -153,43 +168,10 @@
 
             animation: scroll-btn-bounce 2s infinite;
         }
-
-        @keyframes scroll-btn-bounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: translateY(0);
-            }
-
-            40% {
-                transform: translateY(6px);
-            }
-
-            60% {
-                transform: translateY(3px);
-            }
-        }
     }
 
-    // Модификатор крупной секции
-    &--large {
-        min-height: 60dvh;
-
-        @media (min-width: 768px) {
-            padding-block: var(--space-20);
-        }
-    }
-
-    // Модификатор для текста по центру
-    &--center {
-        .page-header__content {
-            text-align: center;
-            align-items: center;
-            margin-left: auto;
-            margin-right: auto;
-        }
-    }
-
-    // Модификатор большого текста (для hero)
-    &--full {
+    // Модификатор секции для главной (hero)
+    &--hero {
         min-height: 75dvh;
 
         .page-header__content {
@@ -201,25 +183,62 @@
             letter-spacing: var(--letter-spacing-tight);
             text-wrap: balance;
 
+            @media (min-width: 768px) {
+                font-size: var(--font-size-6xl);
+            }
+
             @media (min-width: 1024px) {
                 font-size: var(--font-size-7xl);
             }
         }
 
         .page-header__description {
-            p, ul, ol {
-                font-size: var(--font-size-base);
+            font-size: var(--font-size-base);
 
-                @media (min-width: 1024px) {
-                    font-size: var(--font-size-xl);
-                }
+            @media (min-width: 1024px) {
+                font-size: var(--font-size-xl);
             }
+        }
+    }
+
+    // Модификатор секции с разделением (split)
+    &--split {
+        .page-header__container {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: flex-end;
+            gap: var(--space-6);
+
+            @media ( min-width: 768px ) {
+                grid-template-columns: minmax(0, 7fr) minmax(280px, 3fr);
+                gap: var(--space-6);
+            }
+        }
+
+        .page-header__content {
+            max-width: none;
         }
     }
 }
 
+@keyframes scroll-btn-bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(6px);
+    }
+
+    60% {
+        transform: translateY(3px);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .page-header__scroll-btn,
     .page-header__scroll-btn svg {
+        transition: none;
         animation: none;
     }
 }

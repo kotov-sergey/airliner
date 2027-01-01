@@ -25,7 +25,8 @@ get_header();
             get_template_part( 'template-parts/components/pages/page-header', null, [
                 'title' => $catalog_title,
                 'description' => $catalog_description,
-                'show_breadcrumbs' => true
+                'modifier' => 'split',
+                'show_breadcrumbs' => true,
             ] );
         ?>
 

@@ -33,7 +33,7 @@ get_template_part( 'template-parts/components/pages/page-header', null, [
     'description' => $hero_description,
     'bg_image' => $hero_background,
 
-    'modifier' => 'page-header--full',
+    'modifier' => 'hero',
     'show_meta' => false,
     'show_breadcrumbs' => false,
 

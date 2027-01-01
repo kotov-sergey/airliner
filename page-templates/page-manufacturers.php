@@ -37,6 +37,26 @@ get_header();
             'title' => $page_title,
             'description' => $page_description,
             'show_breadcrumbs' => true,
+            'modifier' => 'split',
+            'aside' => [
+                'template' => 'template-parts/components/data-display/page-header-specs',
+                'args' => [
+                    'specs' => [
+                        [
+                            'count' => '44',
+                            'label' => 'Производителя',
+                        ],
+                        [
+                            'count' => '591',
+                            'label' => 'Модель',
+                        ],
+                        [
+                            'count' => '18',
+                            'label' => 'Стран',
+                        ],
+                    ],
+                ],
+            ],
         ] );
     ?>
 

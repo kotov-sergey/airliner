@@ -5,19 +5,32 @@ $title = $args['title'] ?? get_the_title(); // Заголовок секции
 $description = $args['description'] ?? ''; // Описание секции
 $bg_image = $args['bg_image'] ?? null; // Фон секции
 
-$modifier = $args['modifier'] ?? 'page-header--default'; // Модификатор секции
-
-$show_meta = $args['show_meta'] ?? false; // Мета-данные секции (для записей)
-$show_breadcrumbs = $args['show_breadcrumbs'] ?? false; // Хлебные крошки
-
-$scroll_target = $args['scroll_target'] ?? ''; // Кнопка-якорь секции
-
 $cta_text = $args['cta_text'] ?? ''; // Текст CTA-кнопки
 $cta_url = $args['cta_url'] ?? ''; // Ссылка CTA-кнопки
-$cta_target = $args['cta_target'] ?? ''; // Способ перехода CTA-кнопки
+$cta_target = $args['cta_target'] ?? '_self'; // Способ перехода CTA-кнопки
+
+$aside = $args['aside'] ?? ''; // Дополнительный блок
+$show_meta = $args['show_meta'] ?? false; // Мета-данные секции (для записей)
+$show_breadcrumbs = $args['show_breadcrumbs'] ?? false; // Хлебные крошки
+$scroll_target = $args['scroll_target'] ?? ''; // Кнопка-якорь секции
+
+$placeholder = get_template_directory_uri() . '/public/images/page-header-background.png';
+
+$modifier = $args['modifier'] ?? 'default'; // Модификатор секции
+
+$allowed_modifiers = [ 'hero', 'split', 'default' ];
+
+if ( ! in_array( $modifier, $allowed_modifiers, true ) ) {
+    $modifier = 'default';
+}
+
+$page_header_classes = [
+    'page-header',
+    'page-header--' . $modifier,
+];
 ?>
 
-<header class="page-header <?php echo esc_attr( $modifier ); ?>">
+<header class="<?php echo esc_attr( implode( ' ', $page_header_classes ) ); ?>">
 
     <!-- Фоновое изображение секции -->
     <div class="page-header__background">
@@ -27,19 +40,19 @@ $cta_target = $args['cta_target'] ?? ''; // Способ перехода CTA-к
 		    <?php 
                 echo wp_get_attachment_image( $bg_image, 'full', false, [
                     'class' => 'page-header__image',
-                    'alt' => esc_attr( $title ),
+                    'alt' => '',
                     'loading' => 'eager',
                     'fetchpriority' => 'high'
                 ] ); 
         ?>
 
-        <?php elseif ( is_singular() && has_post_thumbnail() ) : ?>
+        <?php elseif ( is_singular( 'post' ) && has_post_thumbnail() ) : ?>
 
             <!-- Текущее изображение записи -->
             <?php
                 the_post_thumbnail( 'full', [
                     'class'=> 'page-header__image',
-                    'alt' => $title,
+                    'alt' => '',
                     'loading' => 'eager',
                     'fetchpriority'=>'high'
                 ] );
@@ -49,8 +62,8 @@ $cta_target = $args['cta_target'] ?? ''; // Способ перехода CTA-к
 
             <!-- Вывод картинки фона-заглушки -->
             <img 
-                src="<?php echo esc_url( get_template_directory_uri() . '/public/images/page-header-background.png' ); ?>"
-                alt="<?php echo esc_attr( $title ); ?>"
+                src="<?php echo esc_url( $placeholder ); ?>"
+                alt=""
                 class="page-header__image"
                 loading="eager"
                 fetchpriority="high"
@@ -75,10 +88,9 @@ $cta_target = $args['cta_target'] ?? ''; // Способ перехода CTA-к
             <?php endif; ?>           
 
             <!-- Мета-данные секции (для записей) -->
-            <?php if ( $show_meta ) : ?>
+            <?php if ( $show_meta && is_singular( 'post' ) ) : ?>
                 <div class="page-header__meta">
-                    <?php get_template_part('template-parts/components/posts/post-category' ); ?>
-
+                    <?php get_template_part( 'template-parts/components/posts/post-category' ); ?>
                     <?php get_template_part( 'template-parts/components/posts/post-meta' ); ?>
                 </div>
             <?php endif; ?>
@@ -87,7 +99,7 @@ $cta_target = $args['cta_target'] ?? ''; // Способ перехода CTA-к
             <h1 class="page-header__title"><?php echo esc_html( $title ); ?></h1>
 
             <!-- Описание секции -->
-            <?php if ( $description ) : ?>
+            <?php if ( ! empty( $description ) ) : ?>
                 <div class="page-header__description">
                     <?php echo wp_kses_post( wpautop( $description ) ); ?>
                 </div>
@@ -112,6 +124,19 @@ $cta_target = $args['cta_target'] ?? ''; // Способ перехода CTA-к
             <?php endif; ?>
 
         </div>
+
+        <!-- Дополнительный блок -->
+        <?php if ( is_array( $aside) && ! empty( $aside['template'] ) ) : ?>
+            <div class="page-header__aside">
+                <?php
+                    get_template_part(
+                        $aside['template'],
+                        null,
+                        $aside['args'] ?? []
+                    );
+                ?>
+            </div>
+        <?php endif; ?>
 
    </div>
 

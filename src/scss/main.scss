@@ -62,6 +62,7 @@
 // Отображение характеристик и данных
 @use 'components/data-display/spec-row';
 @use 'components/data-display/specs-group';
+@use 'components/data-display/page-header-specs.scss';
 
 // Компоненты форм
 @use 'components/forms/forms';

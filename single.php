@@ -14,7 +14,6 @@ get_header();
 			<?php
 				get_template_part( 'template-parts/components/pages/page-header', null, [
 					'title' => get_the_title(),
-					'modifier' => 'page-header--large',
 					'show_meta' => true,
 					'show_breadcrumbs' => true
 				] );

@@ -36,7 +36,6 @@ get_header();
 			'title' => 'Поиск: «' . get_search_query( false ) . '»',
 			'description' => 'Результаты поиска – найдено ' . $total_results . ' записей',
 			'show_breadcrumbs' => false,
-			'modifier' => 'page-header--center',
 		] );
 	?>
 
